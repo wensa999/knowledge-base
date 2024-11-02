@@ -1,11 +1,10 @@
 :root {
-  --primary-1: #2196F3; 
-  --primary-2: #2196F3;
-  --primary-3: #42A5F5;
-  --primary-dark-1: #9C27B0;
-  --primary-dark-2: #AB47BC;
-  --primary-dark-3: #BA68C8;
-  
+  --primary-1: #2196f3;
+  --primary-2: #2196f3;
+  --primary-3: #42a5f5;
+  --primary-dark-1: #9c27b0;
+  --primary-dark-2: #ab47bc;
+  --primary-dark-3: #ba68c8;
 }
 
 /* var.css */
@@ -13,22 +12,59 @@
   --vp-c-brand-1: var(--primary-1);
   --vp-c-brand-2: var(--primary-2);
   --vp-c-brand-3: var(--primary-3);
+  
+  .vp-doc {
+    mark {
+      background-color: #ffee58;
+    }
+    h2,h3,h4,h5 {
+      padding-left: 10px;
+      position: relative;
+      margin-bottom: 10px;
+    }
 
-  mark {
-    background-color:  #FFEE58;
+    h2 {
+      margin-top: 20px;
+      border-left: 5px solid #EC407A;
+      padding-top: 0px;
+      border-top: none;
+      .header-anchor {
+        color: #EC407A;
+      }
+    }
+    h3 {
+      margin-top: 18px;
+      border-left: 3px solid #FFA726;
+      .header-anchor {
+        color: #FFA726;
+      }
+    }
+    h4 {
+      margin-top: 16px;
+      border-left: 3px solid #66BB6A;
+      .header-anchor {
+        color: #66BB6A;
+      }
+    }
+    h5 {
+      margin-top: 14px;
+      border-left: 3px solid #A1887F;
+      .header-anchor {
+        color: #A1887F;
+      }
+    }
   }
-
 }
 
 .dark {
   --vp-c-brand-1: var(--primary-dark-3);
   --vp-c-brand-2: var(--primary-dark-2);
   --vp-c-brand-3: var(--primary-dark-1);
-  
-  mark {
-    background-color: #FFFF00;
+  .vp-doc {
+    mark {
+      background-color: #ffff00;
+    }
   }
-
 }
 
 /* 以前的vp-c-brand已弃用 */
@@ -36,14 +72,18 @@
 :root {
   /* hero标题渐变色 */
   --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: -webkit-linear-gradient(120deg,
-      #bd34fe,
-      #41d1ff);
+  --vp-home-hero-name-background: -webkit-linear-gradient(
+    120deg,
+    #bd34fe,
+    #41d1ff
+  );
 
   /*hero logo背景渐变色 */
-  --vp-home-hero-image-background-image: linear-gradient(-45deg,
-      #bd34fe 50%,
-      #47caff 50%);
+  --vp-home-hero-image-background-image: linear-gradient(
+    -45deg,
+    #bd34fe 50%,
+    #47caff 50%
+  );
   --vp-home-hero-image-filter: blur(40px);
 }
 

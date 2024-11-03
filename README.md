@@ -15,7 +15,11 @@ pnpm install
 ```
 - 启动
 ```shell
-pnpm dev
+pnpm run dev
+```
+- 打包
+```shell
+pnpm run build
 ```
 
 ### 🚩 项目亮点

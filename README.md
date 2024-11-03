@@ -1,0 +1,24 @@
+## 基于 vitepress 1.4.1 搭建的知识库项目
+
+### 成品预览
+[老文知识库](https://wensa-946.github.io/)
+如果进不去就多刷几次，因为挂载在 github pages 上
+
+### 使用
+- 拉取
+```shell
+git clone https://gitee.com/wensa946/knowledge-base.git
+```
+- 安装依赖
+```shell
+pnpm install
+```
+- 启动
+```shell
+pnpm dev
+```
+
+### 项目亮点
+- 使用 vitepress 增强 markdown 语法，文档更加清晰明了
+- 左侧边栏配合 fast-glob 自动生成*.md路径，降低冗余
+- 打包使用 Gzip Brotli 压缩算法对 dist 目录 进行压缩

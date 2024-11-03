@@ -5,6 +5,7 @@
   --primary-dark-1: #9c27b0;
   --primary-dark-2: #ab47bc;
   --primary-dark-3: #ba68c8;
+  scroll-behavior: smooth;
 }
 
 /* var.css */

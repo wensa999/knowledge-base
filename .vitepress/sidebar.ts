@@ -1,29 +1,26 @@
+import fg from "fast-glob";
+
 export default {
   "/JS合集/": [
-    {
-      text: "JS基础",
-      collapsed: false,
-      items: [
-        { text: "未归档", link: "/JS合集/JS基础/" },
-        { text: "计算机基础", link: "/JS合集/JS基础/计算机基础" },
-        { text: "数据类型", link: "/JS合集/JS基础/数据类型" },
-        { text: "对象及事件", link: "/JS合集/JS基础/对象事件" },
-        { text: "网络请求", link: "/JS合集/JS基础/网络请求" },
-      ],
-    },
-    {
-      text: "JS进阶",
-      collapsed: false,
-      items: [
-        { text: "未归档", link: "/JS合集/JS进阶/" },
-        { text: "原型", link: "/JS合集/JS进阶/原型" },
-        { text: "对象及原理", link: "/JS合集/JS进阶/对象原理" },
-        { text: "作用域", link: "/JS合集/JS进阶/作用域" },
-        { text: "事件及浏览器", link: "/JS合集/JS进阶/事件浏览器" },
-        { text: "异步", link: "/JS合集/JS进阶/异步" },
-      ],
-    },
+    { text: "JS基础", collapsed: false, items: getItems("JS合集", "JS基础") },
+    { text: "JS进阶", collapsed: false, items: getItems("JS合集", "JS进阶") },
     { text: "ES6合集", link: "/JS合集/ES6合集" },
     { text: "TS合集", link: "/JS合集/TS合集" },
   ],
 } as any;
+
+function getNameByUrl(url: string) {
+  if (!url) return "";
+  const index = url.lastIndexOf("/");
+  return url.substring(index + 1);
+}
+
+function getItems(parentPath: string, childrenPath: string) {
+  const basePath = `/${parentPath}/${childrenPath}/`
+  return fg.sync(`./前端${basePath}**/*.md`).map((item) => {
+    let text = getNameByUrl(item).replace(".md", "")
+    text = text === "index" ? "未归档" : text
+    const link = basePath + text.replace("未归档", "");
+    return { text, link };
+  });
+}

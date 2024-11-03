@@ -9,7 +9,8 @@
     "dev": "vitepress dev",
     "build": "vitepress build",
     "preview": "vitepress preview",
-    "compress": "node ./.vitepress/comporess.js"
+    "compress": "node ./.vitepress/comporess.js",
+    "postbuild": "pnpm run compress"
   },
   "keywords": [],
   "author": "",

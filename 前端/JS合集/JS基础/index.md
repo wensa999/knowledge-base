@@ -424,13 +424,13 @@ if (isElementInViewport(element)) { // 使用
 相对较新的 API，可以直接检查元素是否可见<br>
 需要注意浏览器兼容性问题
 ::: code-group
-```js [基本用法.js]
+```js [基本用法]
 const element = document.querySelector('#your-element');
 if (element.checkVisibility()) {
   console.log('元素可见');
 }
 ```
-```js [多参案例.js]
+```js [多参案例]
 // 这个方法还可以接受一个选项对象，用于进行更细粒度的检查
 element.checkVisibility({
   checkOpacity: true,  // 检查 opacity 是否为 0
@@ -551,12 +551,12 @@ console.log(colors.valueOf())  // ["red", "blue", "green"]
 :::
 ::: details 知识补充
 ::: code-group
-```js [数组方法链式调用.js]
+```js [数组方法链式调用]
 // 数组方法可以链式调用, 实现数组多操作
 const arr = [1, 2, 3, 4, 5];
 const result = arr.filter(num => num % 2 === 0).map(num => num * 2); // [4, 8]
 ```
-```js [数组快速去重.js]
+```js [数组快速去重]
 // 数组快速去重实现：
 [...new Set([1,2,3,2])]
 ```
@@ -587,13 +587,13 @@ const result = arr.filter(num => num % 2 === 0).map(num => num * 2); // [4, 8]
   - `for...of`: 更适合用于遍历数组或其他可迭代对象的值
 ::: details 基本用法
 ::: code-group
-```js [for...in.js]
+```js [for...in]
 const obj = { a: 1, b: 2, c: 3 };
 for (const key in obj) {
   console.log(key); // 输出: "a", "b", "c"
 }
 ```
-```js [for...of.js]
+```js [for...of]
 const arr = [1, 2, 3];
 for (const value of arr) {
   console.log(value); // 输出: 1, 2, 3
@@ -636,19 +636,19 @@ for (const [index, value] of arr.entries()) {
 #### 代码示例
 ::: details `Object.keys()`
 ::: code-group
-```js [遍历键.js]
+```js [遍历键]
 const obj = { a: 1, b: 2, c: 3 };
 for (const key of Object.keys(obj)) {
   console.log(key, obj[key]);
 }
 ```
-```js [遍历值.js]
+```js [遍历值]
 const obj = { a: 1, b: 2, c: 3 };
 for (const value of Object.values(obj)) {
   console.log(value);
 }
 ```
-```js [同时遍历键和值.js]
+```js [同时遍历键和值]
 const obj = { a: 1, b: 2, c: 3 };
 for (const [key, value] of Object.entries(obj)) {
   console.log(key, value);

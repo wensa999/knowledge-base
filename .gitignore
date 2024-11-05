@@ -10,3 +10,4 @@ cache
 *.local
 cache/
 .vite_opt_cache
+.vitepress/cache/

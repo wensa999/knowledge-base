@@ -311,3 +311,228 @@ logLength([1, 2, 3]); // 输出: 3
 logLength(42); // 错误: number 没有 length 属性 // [!code error]
 ```
 :::
+
+### 什么是 TypeScript 的类型别名 ? 怎么定义类型别名 ?
+::: details 类型别名（Type Alias）
+- 是 TypeScript 中用来给某种特定类型创建一个新的名字的功能。
+- 主要用于简化或提高代码的可读性，特别是在处理复杂类型时。
+- 定义类型别名使用 type 关键字。
+```js
+type Name = string; // 为 string 类型创建一个别名叫 Name
+type Point = {      // 为对象类型创建一个别名叫 Point
+  x: number;
+  y: number;
+};
+type ID = number | string; // 为联合类型创建一个别名叫 ID
+```
+:::
+#### 补充
+::: details 类型别名的复杂性
+类型别名可以用于复杂类型组合，比如联合类型和交叉类型。
+```js
+type Animal = {
+  name: string;
+  age: number;
+};
+
+type Cat = Animal & {  // 交叉类型
+  meow: () => void;
+};
+
+type ID = string | number;  // 联合类型
+```
+:::
+::: details 泛型中的类型别名
+类型别名同样可以与泛型一起使用，使其更加灵活和具有表达力。
+```js
+type Response<T> = {
+  code: number;
+  data: T;
+  message: string;
+};
+
+const userResponse: Response<{ name: string; age: number }> = {
+  code: 200,
+  data: { name: "John", age: 30 },
+  message: "Success"
+};
+```
+:::
+::: details 与接口的对比
+类型别名和接口（Interface）在某些情况下是可以互换使用的，但它们也有区别。<br>
+比如，接口可以被扩展，而类型别名通常更能适应复杂类型和联合类型。
+::: code-group
+```js [接口扩展]
+interface Person {
+  name: string;
+  age: number;
+}
+
+interface Employee extends Person {
+  employeeId: number;
+}
+```
+```js [类型别名扩展]
+type Person = {
+  name: string;
+  age: number;
+};
+
+type Employee = Person & {
+  employeeId: number;
+};
+```
+:::
+::: details 局限性
+类型别名虽然方便，但在一些情况下不如接口灵活。比如，接口可以进行声明合并，而类型别名不行。
+::: code-group
+```js [接口声明合并]
+interface Person {
+  name: string;
+}
+interface Person {
+  age: number;
+}
+// 结果：{ name: string, age: number }
+```
+```js [类型别名不能声明合并]
+type Person = {
+  name: string;
+};
+
+type Person = {
+  age: number;
+}; // 错误：标识符重复
+```
+:::
+
+### 什么是 TypeScript 的接口 ? 怎么定义接口 ?
+::: details 接口（Interface）
+**含义：** 接口（Interface）是 TypeScript 中用于定义对象结构的工具。
+它允许我们描述对象的形状，比如对象有哪些属性以及属性的类型。
+这有助于在代码中提高类型检查的精确度，让代码更为严谨。
+简单来说，接口就是一种声明，但不会在编译后生成任何代码。<br>
+**定义接口：** 使用 `interface` 关键字来声明接口，然后在大括号 `{}` 内描述属性和类型。
+```js
+interface Person {
+  name: string;
+  age: number;
+  greet: () => void;
+}
+```
+在这个例子中，我们定义了一个名为 `Person` 的接口，它有三个属性：`name` 和 `age` 是字符串和数字类型，`greet` 是一个没有参数且返回值为 `void` 的函数。
+:::
+#### 补充
+::: details 接口的可选属性
+有时候，某个属性可能并不是必须的。我们可以使用问号 `?` 来标记该属性为可选属性。
+```js
+interface Person {
+  name: string;
+  age?: number;  // 可选属性，可能存在也可能不存在
+  greet: () => void;
+}
+```
+:::
+::: details 只读属性
+如果你希望某些属性在对象创建后不可更改，可以使用 `readonly` 修饰符。
+```js
+interface Person {
+  readonly id: number;  // 只读属性 // [!code highlight]
+  name: string;
+  greet: () => void;
+}
+```
+若做为变量使用的话用 `const`，若做为属性则使用 `readonly`。
+:::
+::: details 混合类型
+接口不仅可以描述对象的属性，也可以描述函数的类型。
+```js
+interface Counter {
+  (start: number): string;  // 描述作为函数的类型
+  interval: number;  // 描述作为对象的属性
+  reset(): void;  // 描述作为对象的函数
+}
+```
+:::
+::: details 继承接口
+接口之间可以互相继承，继承可以帮助我们在大型系统中复用代码。
+```js
+interface Named {
+  name: string;
+}
+
+interface Person extends Named {
+  age: number;
+  greet: () => void;
+}
+```
+:::
+::: details 接口 vs 类型别名
+接口和类型别名（`type`）在很多情况下可以互换使用，但接口更适合用于定义对象结构，而类型别名更灵活，甚至可以表示一个联合类型（Union Types）或交叉类型（Intersection Types）。
+```js
+type StringOrNumber = string | number;  // 联合类型
+type PersonWithAddress = Person & { address: string };  // 交叉类型
+```
+:::
+
+### TypeScript 的类型别名和接口有什么区别 ?
+::: details 用途不同
+- 类型别名（Type Aliases）可以用于定义原始类型、联合类型、元组以及复杂对象等各种类型。
+- 接口（Interfaces）则主要用于定义对象类型。
+:::
+::: details 扩展方式不同
+- 接口可以通过 extends 关键字进行扩展。
+- 类型别名则需要使用交叉类型 & 来进行组合。
+:::
+::: details 合并机制不同
+- 接口支持声明合并，即可以多次声明同一个接口名称，它们会自动合并。
+- 类型别名不支持这一点，重复声明同名的别名会导致编译错误。
+:::
+#### 补充
+::: details 定义基本类型和联合类型
+类型别名可以定义简单的类型别名以及联合类型，这是接口所不能直接实现的。
+```js
+type Primitive = string | number;
+type PersonTuple = [string, number];
+```
+:::
+::: details 接口的声明合并
+接口的声明合并特性在大型项目中非常有用，特别是当你使用第三方库且需要为其添加额外的属性时。
+```js
+interface User {
+  name: string;
+}
+
+// Later, in another location:
+interface User {
+  age: number;
+}
+
+// Resulting type: { name: string; age: number; }
+```
+:::
+::: details 继承和交叉类型
+接口通过 `extends` 进行继承，而类型别名使用交叉类型 `&` 来实现组合。
+```js
+interface Animal {
+  name: string;
+}
+
+interface Dog extends Animal {
+  breed: string;
+}
+
+type Animal2 = { name: string };
+type Dog2 = Animal2 & { breed: string };
+```
+:::
+::: details 函数与类的类型
+类型别名可以用于定义函数类型和类类型，接口也可以做到这一点，但类型别名更简洁。
+```js
+type Log = (message: string) => void;
+
+interface Log2 {
+  (message: string): void;
+}
+```
+:::

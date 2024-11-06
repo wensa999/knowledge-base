@@ -44,7 +44,7 @@ x[6] = true; // Error, 布尔不是(string | number)类型
 ::: details enum 枚举
 enum 类型是对 JavaScript 标准数据类型的一个补充。 像 C# 等其它语言一样，使用枚举类型可以为一组数值赋予友好的名字。
 ::: code-group
-```js [example.js]
+```js [基本用法]
 enum Color {
   Red,
   Green,
@@ -52,7 +52,7 @@ enum Color {
 }
 let c: Color = Color.Red;  // c => 0 默认情况下，从 0 开始为元素编号。 // [!code highlight]
 ```
-```js [example.js]
+```js [成员赋值]
 // 1、手动的指定成员的数值
 enum Color {Red = 1, Green, Blue}
 let c: Color = Color.Green;
@@ -104,15 +104,15 @@ function warnUser(): void {
 #### 高级类型和类型操作
 ::: details 代码示例
 ::: code-group
-```js [联合、交叉类型.js]
+```js [联合、交叉类型]
 let id: string | number;
 let person: Person & Serializable;
 ```
-```js [type 类型别名.js]
+```js [type 类型别名]
 // 用于为类型创建别名
 type Point = { x: number; y: number; };
 ```
-```js [interface 接口.js]
+```js [interface 接口]
 interface Person {
   name: string;
   age: number;
@@ -151,7 +151,7 @@ function greet(person: Person) {
 ::: details 接口
 通过 interface 关键字定义。
 ::: code-group
-```js [基本用法.js]
+```js [基本用法]
 interface Person {
   name: string;
   age: number;
@@ -161,7 +161,7 @@ function greet(person: Person) {
   return "Hello " + person.name;
 }
 ```
-```js [接口继承.js]
+```js [接口继承]
 interface Employee extends Person {
   employeeId: number;
 }
@@ -172,7 +172,7 @@ let jane: Employee = {
   employeeId: 1234
 };
 ```
-```js [描述函数类型.js]
+```js [描述函数类型]
 interface SearchFunc {
   (source: string, subString: string): boolean;
 }
@@ -197,7 +197,7 @@ let john: Person = {
   name: "John"
 };
 ```
-```js [只读属性.js]
+```js [只读属性]
 interface Point {
   readonly x: number; // [!code highlight]
   readonly y: number; // [!code highlight]
@@ -206,7 +206,7 @@ interface Point {
 let p1: Point = { x: 10, y: 20 };  // [!code error]
 // p1.x = 5; // 错误，x 是只读属性
 ```
-```js [索引签名.js]
+```js [索引签名]
 // 有时你无法提前知道对象属性的所有名称（key），但你可以明确 key 的类型，就可以使用索引签名。
 // 索引签名允许对象具有未知数量的属性
 interface StringArray {
@@ -219,7 +219,7 @@ let first: string = myArray[0];  // Bob
 :::
 ::: details 类型扩展
 ::: code-group
-```js [继承.js]
+```js [继承]
 interface Colorful {
   color: string;
 }
@@ -236,7 +236,7 @@ const cc: ColorfulCircle = {
   radius: 42,
 };
 ```
-```js [交叉类型.js]
+```js [交叉类型]
 interface Colorful {
   color: string;
 }
@@ -253,7 +253,7 @@ type ColorfulCircle = Colorful & Circle; // 交叉类型是使用 & 运算符定
 TypeScript 还支持泛型对象类型，通过泛型，可以编写能够适用于多种类型的函数、类和接口，而无需在编写代码时指定具体的类型，能够使代码更具通用性和复用性。<br>
 常见的使用场景包括泛型接口、泛型类、泛型函数、泛型约束等。
 ::: code-group
-```js [泛型接口.js]
+```js [泛型接口]
 // 泛型接口允许我们定义可以适用于多种类型的接口。
 // Array<T> 类型就是一个 TypeScript 内置的泛型接口。
 interface Container<T> {
@@ -263,7 +263,7 @@ interface Container<T> {
 let stringContainer: Container<string> = { value: "Hello, TypeScript" };
 let numberContainer: Container<number> = { value: 42 };
 ```
-```js [泛型类.js]
+```js [泛型类]
 // 泛型类与泛型接口类似，允许定义可以操作多种类型数据的类。
 class Stack<T> {
   private items: T[] = [];
@@ -285,7 +285,7 @@ let numberStack = new Stack<number>();
 numberStack.push(42);
 console.log(numberStack.pop()); // 42
 ```
-```js [泛型函数.js]
+```js [泛型函数]
 // 可以灵活地定义函数的参数和返回值类型。
 // 实际开发中我们对 axios 二次封装时可以用到。
 function identity<T>(arg: T): T {
@@ -295,7 +295,7 @@ function identity<T>(arg: T): T {
 let output1 = identity<string>("myString");
 let output2 = identity<number>(100);
 ```
-```js [泛型约束.js]
+```js [泛型约束]
 // 有时我们希望泛型类型满足某些条件，这时候可以使用泛型约束。
 interface Lengthwise {
   length: number;

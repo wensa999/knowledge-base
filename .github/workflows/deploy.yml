@@ -32,7 +32,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v3
         with:
-          node-version: '20' # 显式指定 Node.js 20
+          node-version: 20 # 显式指定 Node.js 20
           cache: pnpm # 设置缓存
 
       - name: Install dependencies
@@ -41,17 +41,15 @@ jobs:
       - name: Build with VitePress
         run: |
           pnpm run build # 开始打包
+
       - name: Compress files
         run: |
           node .vitepress/comporess.js # 运行压缩脚本
-      - name: To target repo
+
+      - name: To target repo 
         uses: s0/git-publish-subdir-action@develop
         env:
-          # 换成自己的目标仓库
-          REPO: git@github.com:wensa-946/wensa-946.github.io.git
-          # 目标分支
-          BRANCH: main
-          # 要推送的目录
-          FOLDER: .vitepress/dist 
-          # 保存在secrets里面生成的ssh私钥
-          SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_PRIVATE_KEY }}
+          REPO: git@github.com:wensa-946/wensa-946.github.io.git # 目标仓库
+          BRANCH: main  # 目标分支
+          FOLDER: .vitepress/dist # 要推送的目录
+          SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_PRIVATE_KEY }} # 保存在 secrets 里面生成的 ssh 私钥

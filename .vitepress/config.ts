@@ -9,7 +9,7 @@ export default defineConfig({
   title: "knowledge-base",
   description: "wensa 的前端知识库",
   srcDir: "前端",
-  head: [["link", { rel: "icon", href: "/favicon.ico" }]],
+  head: [["link", { rel: "icon", href: "/logo.svg", type: "image/svg+xml" }]],
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     logo: "/logo.svg",

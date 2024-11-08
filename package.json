@@ -16,6 +16,8 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "busuanzi.pure.js": "^1.0.3",
+    "canvas-confetti": "^1.9.3",
     "fast-glob": "^3.3.2",
     "vite-plugin-compression": "^0.5.1",
     "vitepress": "^1.4.1"

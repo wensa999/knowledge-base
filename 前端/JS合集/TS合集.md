@@ -228,7 +228,7 @@ interface Circle {
   radius: number;
 }
 
-// 接口是支持继承的，便于我们扩展对象类型，而且支持多继承
+// 接口是支持继承的，便于扩展对象类型，而且支持多继承
 interface ColorfulCircle extends Colorful, Circle {} // [!code highlight]
  
 const cc: ColorfulCircle = {
@@ -254,7 +254,7 @@ TypeScript 还支持泛型对象类型，通过泛型，可以编写能够适用
 常见的使用场景包括泛型接口、泛型类、泛型函数、泛型约束等。
 ::: code-group
 ```typescript [泛型接口]
-// 泛型接口允许我们定义可以适用于多种类型的接口。
+// 泛型接口允许定义可以适用于多种类型的接口。
 // Array<T> 类型就是一个 TypeScript 内置的泛型接口。
 interface Container<T> {
   value: T;
@@ -287,7 +287,7 @@ console.log(numberStack.pop()); // 42
 ```
 ```typescript [泛型函数]
 // 可以灵活地定义函数的参数和返回值类型。
-// 实际开发中我们对 axios 二次封装时可以用到。
+// 实际开发中对 axios 二次封装时可以用到。
 function identity<T>(arg: T): T {
   return arg;
 }
@@ -296,7 +296,7 @@ let output1 = identity<string>("myString");
 let output2 = identity<number>(100);
 ```
 ```typescript [泛型约束]
-// 有时我们希望泛型类型满足某些条件，这时候可以使用泛型约束。
+// 有时希望泛型类型满足某些条件，这时候可以使用泛型约束。
 interface Lengthwise {
   length: number;
 }
@@ -409,7 +409,7 @@ type Person = {
 ### 什么是 TypeScript 的接口 ? 怎么定义接口 ?
 ::: details 接口（Interface）
 **含义：** 接口（Interface）是 TypeScript 中用于定义对象结构的工具。
-它允许我们描述对象的形状，比如对象有哪些属性以及属性的类型。
+它允许描述对象的形状，比如对象有哪些属性以及属性的类型。
 这有助于在代码中提高类型检查的精确度，让代码更为严谨。
 简单来说，接口就是一种声明，但不会在编译后生成任何代码。<br>
 **定义接口：** 使用 `interface` 关键字来声明接口，然后在大括号 `{}` 内描述属性和类型。
@@ -420,11 +420,11 @@ interface Person {
   greet: () => void;
 }
 ```
-在这个例子中，我们定义了一个名为 `Person` 的接口，它有三个属性：`name` 和 `age` 是字符串和数字类型，`greet` 是一个没有参数且返回值为 `void` 的函数。
+在这个例子中，定义了一个名为 `Person` 的接口，它有三个属性：`name` 和 `age` 是字符串和数字类型，`greet` 是一个没有参数且返回值为 `void` 的函数。
 :::
 #### 补充
 ::: details 接口的可选属性
-有时候，某个属性可能并不是必须的。我们可以使用问号 `?` 来标记该属性为可选属性。
+有时候，某个属性可能并不是必须的。可以使用问号 `?` 来标记该属性为可选属性。
 ```typescript
 interface Person {
   name: string;
@@ -455,7 +455,7 @@ interface Counter {
 ```
 :::
 ::: details 继承接口
-接口之间可以互相继承，继承可以帮助我们在大型系统中复用代码。
+接口之间可以互相继承，继承可以在大型系统中复用代码。
 ```typescript
 interface Named {
   name: string;
@@ -539,7 +539,7 @@ interface Log2 {
 
 ### TypeScript 中如何定义和导入模块 ?
 ::: details 定义模块
-我们可以将变量、函数、类以及接口等导出，使用 `export` 关键字。
+可以将变量、函数、类以及接口等导出，使用 `export` 关键字。
 ```typescript
 // myModule.ts
 export const myVariable = 42;
@@ -556,7 +556,7 @@ export class MyClass {
 ```
 :::
 ::: details 导入模块
-我们可以使用 `import` 关键字来导入一个模块中的内容。
+可以使用 `import` 关键字来导入一个模块中的内容。
 ```typescript
 // main.ts
 import { myVariable, myFunction, MyClass } from './myModule';
@@ -597,7 +597,7 @@ console.log(isValid);  // 输出：true
 ```
 :::
 ::: details 类型导入导出
-在 TypeScript 中，我们不仅可以导入导出具体的实现，还可以导入导出类型声明。这对于类型安全非常有帮助。
+在 TypeScript 中，不仅可以导入导出具体的实现，还可以导入导出类型声明。这对于类型安全非常有帮助。
 ```typescript
 // types.ts
 export type User = {
@@ -752,7 +752,7 @@ console.log(Child.greet()); // "Hello from Child"
 ### TypeScript 类的 readonly 修饰符有什么作用 ?
 ::: details 作用
 - TypeScript 的 readonly 修饰符用于确保类的属性在初始化之后不可修改。
-- 它能够让我们在编译期间捕捉到对只读属性的修改，从而增强代码的稳定性和可维护性。
+- 它能够在编译期间捕捉到对只读属性的修改，从而增强代码的稳定性和可维护性。
 :::
 #### 补充
 ::: details 基本用法
@@ -780,7 +780,7 @@ interface Car {
 const myCar: Car = { brand: "Toyota" };
 myCar.brand = "Honda"; // Error: Cannot assign to 'brand' because it is a read-only property. // [!code error]]
 ```
-如果需要定义一个类或者接口，其中有某些属性在对象创建后可以被重新赋值，而有些属性则永远不能被修改，这时 `readonly` 就会非常实用。它可以确保对象在整个生命周期中维持其不可变的部分不被改变，从而帮助我们避免意外错误。
+如果需要定义一个类或者接口，其中有某些属性在对象创建后可以被重新赋值，而有些属性则永远不能被修改，这时 `readonly` 就会非常实用。它可以确保对象在整个生命周期中维持其不可变的部分不被改变，从而避免意外错误。
 :::
 ::: details const 与 readonly
 `const` 用于变量不可以重新赋值，而 `readonly` 用于属性不可以被修改。例如，`const` 只是对引用的限制，但是它引用的对象的属性依然可以修改。
@@ -950,7 +950,7 @@ function throwError(message: string): never {
 :::
 #### 补充
 ::: details Function 类型的基本用法
-在 TypeScript 中，我们可以使用 `Function` 类型来约束一个变量，使得这个变量只能赋值为符合指定签名的函数。
+在 TypeScript 中，可以使用 `Function` 类型来约束一个变量，使这个变量只能赋值为符合指定签名的函数。
 ```typescript
 let myFunction: (a: number, b: number) => number;
 myFunction = function (x: number, y: number): number {
@@ -960,7 +960,7 @@ myFunction = function (x: number, y: number): number {
 `myFunction` 被声明为一个接受两个 `number` 类型参数并返回 `number` 类型结果的函数。赋值给 `myFunction` 的匿名函数正好符合这个签名。
 :::
 ::: details 使用接口定义函数类型
-TypeScript 还允许我们通过接口来定义函数类型。这在定义多个函数类型或更复杂类型时特别有用。
+TypeScript 还允许通过接口来定义函数类型。这在定义多个函数类型或更复杂类型时特别有用。
 ```typescript
 interface MyFunction {
   (a: number, b: number): number;
@@ -968,10 +968,10 @@ interface MyFunction {
 
 let add: MyFunction = (x: number, y: number) => x + y;
 ```
-这里，我们定义了一个名为 `MyFunction` 的接口，用于描述一个接受两个 `number` 类型参数并返回一个 `number` 类型结果的函数。
+这里，定义了一个名为 `MyFunction` 的接口，用于描述一个接受两个 `number` 类型参数并返回一个 `number` 类型结果的函数。
 :::
 ::: details 函数类型中的可选参数和默认参数
-TypeScript 允许我们在函数类型中指定可选参数和默认参数。
+TypeScript 允许在函数类型中指定可选参数和默认参数。
 ```typescript
 let myFunction: (a: number, b?: number) => number;
 myFunction = (x: number, y: number = 10): number => x + y;
@@ -1002,7 +1002,7 @@ c.interval = 5.0;
 混合类型 Counter，它既是一个函数，也是一个具有属性和方法的对象。
 :::
 ::: details 内置函数类型
-TypeScript 还包含了一些内置的函数类型，如 `Function`、`CallableFunction` 和 `NewableFunction`。尽管我们通常使用显式的函数类型注解或接口，但了解它们仍有助于掌握 TypeScript 的类型系统。
+TypeScript 还包含了一些内置的函数类型，如 `Function`、`CallableFunction` 和 `NewableFunction`。尽管通常使用显式的函数类型注解或接口，但了解它们仍有助于掌握 TypeScript 的类型系统。
 :::
 
 ### 什么是 TypeScript 的 any 类型 ?
@@ -1024,7 +1024,7 @@ x = true;   // OK
 - 接口接收可能是多种类型的参数时。
 :::
 ::: details 类型安全与开发体验
-any 类型会使 TypeScript 失去其主要的优势——类型安全。比如，当某个变量被定义为 `any` 时，编译器不会对它进行类型检查，这可能导致在运行时出现错误。我们通常会尽量避免过度使用 `any`，以保持良好的代码质量。
+`any` 类型会使 TypeScript 失去其主要的优势——类型安全。比如，当某个变量被定义为 `any` 时，编译器不会对它进行类型检查，这可能导致在运行时出现错误。通常会尽量避免过度使用 `any`，以保持良好的代码质量。
 :::
 ::: details 替代品
 如果你想要兼具灵活性和类型安全，可以考虑使用 `unknown` 类型。`unknown` 类型相比 `any` 更加安全，因为你在使用 `unknown` 类型时必须进行类型检查，才能执行具体的操作。
@@ -1051,7 +1051,7 @@ TypeScript 的 **unknown 类型表示我们不知道的值**，它和 any 类型
 #### 补充
 ::: details 为什么使用 unknown
 - 用 unknown 代替 any 可以更好地利用 TypeScript 的类型系统，使代码更加健壮。
-- unknown 可以帮助我们明确数据流和类型检查，通过强制我们进行类型断言或检查减少错误。
+- unknown 可以明确数据流和类型检查，通过强制进行类型断言或检查减少错误。
 ```typescript
 let value: any;
 value = 42;
@@ -1187,7 +1187,7 @@ type T2 = IsString<number>; // 'no'
 
 ### TypeScript 的关键字 infer 有什么作用 ?
 ::: details infer 关键字的主要作用就是“推断类型变量”
-TypeScript 中的关键字 `infer` 通常与条件类型（conditional types）一起使用，用于在类型检查中过度复杂或者未知的类型结构中进行类型推断。它可以从类型中“提取”类型变量，使得我们可以在条件类型的 `extends` 分支中对其进行操作。这是在处理复杂类型转换和类型推断时非常强大且有用的工具。
+TypeScript 中的关键字 `infer` 通常与条件类型（conditional types）一起使用，用于在类型检查中过度复杂或者未知的类型结构中进行类型推断。它可以从类型中“提取”类型变量，可以在条件类型的 `extends` 分支中对其进行操作。这是在处理复杂类型转换和类型推断时非常强大且有用的工具。
 :::
 #### 补充
 ::: details 基本用法
@@ -1199,18 +1199,18 @@ type ReturnType<T> = T extends (...args: any[]) => infer R ? R : any;
 这里 `infer R` 意思是，如果 `T` 是一个函数类型，那么从 `T` 中提取其返回值类型 `R`。如果 `T` 不是函数类型，就返回 `any`。
 :::
 ::: details 复杂用法
-`infer` 关键字能处理复杂类型结构。比如，我们可以用它来获取数组元素的类型。
+`infer` 关键字能处理复杂类型结构。比如，可以用它来获取数组元素的类型。
 ```typescript
 type ElementType<T> = T extends (infer U)[] ? U : T;
 ```
 在这段代码中，如果 `T` 是一个数组类型（例如 `number[]`），那么 `ElementType<number[]>` 推断为 `number`。
 :::
 ::: details 递归类型推断
-在更复杂的泛型编程中，`infer` 允许我们对类型进行递归推断。例如，从一个嵌套数组中推断出最内层的元素类型。
+在更复杂的泛型编程中，`infer` 允许对类型进行递归推断。例如，从一个嵌套数组中推断出最内层的元素类型。
 ```typescript
 type DeepElementType<T> = T extends (infer U)[] ? DeepElementType<U> : T;
 ```
-如果我们有类型 `number[][]`，`DeepElementType<number[][]>`将递归推断结果为 `number`。
+如果有类型 `number[][]`，`DeepElementType<number[][]>`将递归推断结果为 `number`。
 :::
 ::: details 实战应用
 在实际工作中，经常需要使用 `infer` 类型进行复杂类型计算，如提取复杂对象中的嵌套类型结构、综合多个条件类型简化复杂类型判断等。
@@ -1221,5 +1221,284 @@ type ArgumentType = FunctionArgumentType<(x: string) => void>; // ArgumentType �
 ```
 :::
 ::: details 类型安全和简化
-使用 `infer` 可以提高代码的类型安全（type safety），辅助我们在复杂系统中创建更加细致而准确的类型定义，以及避免显式类型声明所带来的复杂和冗长。
+使用 `infer` 可以提高代码的类型安全（type safety），在复杂系统中创建更加细致而准确的类型定义，避免显式类型声明所带来的复杂和冗长。
+:::
+
+### 什么是 TypeScript 的泛型 ?
+::: details TypeScript 的泛型是一种让类型可以参数化的工具。
+它不仅仅局限于某个特定的类型，而是可以接受任意的类型参数。泛型的主要目的是增强代码的复用性，同时保持良好的类型安全性。
+:::
+#### 补充
+::: details 基本概念
+泛型可以理解为类型的参数化。通过引入类型参数，编写更加通用的函数、接口和类，具备更好的复用性和灵活性。例如，创建一个接收任意类型的数组，然后返回数组第一个元素的函数。
+```typescript
+function getFirstElement<T>(arr: T[]): T {
+  return arr[0];
+}  
+```
+:::
+::: details 泛型函数
+函数可以通过使用类型参数，使得参数类型和返回类型都可以灵活变化。
+```js
+function identity<T>(arg: T): T {
+  return arg;
+}
+```
+这个 `identity` 函数能够接受任意类型的参数，并返回同样类型的结果。
+:::
+::: details 泛型接口
+定义一个接口，使用泛型来确保各种实现都符合某个契约。
+```typescript
+interface GenericIdentityFn<T> {
+  (arg: T): T;
+}
+
+function identity<T>(arg: T): T {
+  return arg;
+}
+
+let myIdentity: GenericIdentityFn<number> = identity;
+```
+:::
+::: details 泛型类
+类也可以使用泛型参数来增强其通用性。例如，我们可以通过泛型来创建一个可以处理某种特定类型的队列。
+```js
+class GenericQueue<T> {
+  private data: T[] = [];
+  push(item: T) { 
+    this.data.push(item); 
+  }
+  pop(): T | undefined { 
+    return this.data.shift(); 
+  }
+} 
+```
+:::
+::: details 类型约束
+有时可能希望泛型是某种特定类型的子类型。这时可以使用“类型约束”来限制泛型参数的类型。
+```typescript
+interface Lengthwise {
+  length: number;
+}
+function logLength<T extends Lengthwise>(arg: T): T {
+  console.log(arg.length);
+  return arg;
+}
+```
+泛型 `T` 被约束为必须具有 `length` 属性，从而确保了类型的安全性。
+:::
+::: details 使用多个类型参数
+泛型不仅可以接受单个类型参数，还可以接受多个。
+```js
+function merge<T, U>(obj1: T, obj2: U): T & U {
+  return { ...obj1, ...obj2 };
+} 
+```
+这个 `merge` 函数能够将两个对象合并，并且它们的类型信息会被正确保留下来。
+:::
+::: details 默认类型参数
+当定义泛型时，可以为类型参数指定一个默认类型，以提高灵活性。
+```typescript
+function createArray<T = string>(length: number, value: T): T[] {
+  return Array(length).fill(value);
+}
+```
+如果调用 `createArray(3)`，默认的类型 `string` 会被用上，而如果调用 `createArray<number>(3, 42)`，则指定的 `number` 类型会被使用。
+:::
+
+### 什么是 TypeScript 的索引访问类型 ?
+::: details 用于获取对象属性类型的一种方式
+TypeScript 的索引访问类型（Indexed Access Types），有时候也被称为查找类型（Lookup Type），是用于获取对象属性类型的一种方式。具体来说，它允许你在已知属性名的前提下，从类型中取出这个属性的类型。
+```typescript
+interface Person {
+  name: string;
+  age: number;
+  isStudent: boolean;
+}
+
+// 可以用索引访问类型来获取某一个属性的类型
+type NameType = Person['name'];  // NameType 是 string
+type AgeType = Person['age'];    // AgeType 是 number
+```
+:::
+#### 其他用法
+::: details 可以与联合类型搭配使用
+假设有一个包含多个属性名的联合类型，可以用索引访问类型来获取这些属性的类型。
+```typescript
+type PersonKeys = 'name' | 'age';
+
+type PersonValues = Person[PersonKeys];  // PersonValues 是 string | number
+```
+:::
+::: details 可以与条件类型一起使用
+使用条件类型来进行更复杂的类型计算和约束。
+```typescript
+type IsString<T> = T extends string ? true : false;
+
+type CheckName = IsString<Person['name']>;  // CheckName 是 true
+type CheckAge = IsString<Person['age']>;    // CheckAge 是 false
+```
+:::
+::: details 可以为泛型提供更强的灵活性
+索引访问类型也可以在泛型中使用，使得函数或者组件具有更高的类型精确度。
+```typescript
+function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+
+const person: Person = { name: 'Alice', age: 25, isStudent: true };
+
+const name = getProperty(person, 'name');  // name 的类型是 string
+const age = getProperty(person, 'age');    // age 的类型是 number
+```
+:::
+
+### 什么是 TypeScript 的条件类型 ?
+::: details 根据一个条件来选择类型
+条件类型是 TypeScript 中的一种高级类型工具，它允许我们根据一个条件来选择类型。条件类型的语法类似于 JavaScript 的三元运算符，用来根据某个条件来选择一个类型。其基本的形式是 `T extends U ? X : Y`，意思是如果 `T` 能赋值给 `U`，那么类型结果为 `X`，否则为 `Y`。
+:::
+#### 补充
+::: details 实际应用
+- **过滤类型**: 条件类型可以用来过滤一个联合类型的某些类型。
+```typescript
+type Filter<T, U> = T extends U ? never : T;
+type Result = Filter<string | number | boolean, number>; // Result = string | boolean
+```
+- **检查类型**：条件类型还可以帮助我们在一些业务逻辑中根据类型选择不同的操作。
+```typescript
+type CheckType<T> = T extends string ? "string type" : "other type";
+type Result1 = CheckType<string>;  // "string type"
+type Result2 = CheckType<number>;  // "other type"
+```
+:::
+::: details 分布式条件类型
+一个条件类型如果作用于一个联合类型，会被分配到每个成员。
+```typescript
+type Example<T> = T extends string ? 'yes' : 'no';
+type Result = Example<string | number>; // 'yes' | 'no'
+```
+:::
+::: details 内置条件类型
+TypeScript 提供了一些内置的条件类型，如 `Exclude<T, U>`, `Extract<T, U>`, `NonNullable<T>`, `ReturnType<T>` 等，这些都基于条件类型来实现，提供了各种便捷的类型操作工具。
+:::
+> [!WARNING] 使用注意事项
+> 虽然条件类型非常强大，但在编写复杂条件时也要注意可读性。类型过于复杂可能会让代码变得难以理解和维护。
+
+> [!WARNING] 避免误区
+> 新手常常搞混条件类型的应用场景和基本语法，例如认为 `T extends U` 中的 `extends` 是类型继承（其实是类型约束）。这里需要注意明确两者在语义上的不同。
+
+### 什么是 TypeScript 的映射类型 ?
+::: details 根据已有类型生成新的类型
+TypeScript 的映射类型是一种高级类型，它允许我们根据已有类型生成新的类型。
+- 通过使用映射类型，可以将特定的变换应用到类型的属性上，生成一个新的类型。
+- 假设我们有一个接口 Person，其中包含一些属性，现在我们想要创建一个新类型，将 Person 中所有属性都设为可选属性（Partial类型）；或者我们想要创建一个新类型，使 Person 中所有属性变为只读（Readonly类型）。这些操作都可以通过**映射类型**来实现。
+```typescript
+type MappedType<T> = {
+  [P in keyof T]: T[P];
+}
+```
+- 其中 `T` 是一个给定的类型，`keyof T` 会提取 `T` 中所有的键名，`P` 则是这些键名，`T[P]` 表示这些键名所对应的类型。
+- 通过这种方式，我们可以遍历 `T` 中的所有属性，并生成一个新的类型。
+:::
+#### 补充
+::: details 典型映射类型使用
+- `Partial`: Partial 将类型中的每个属性变成可选的。
+```typescript
+type Partial<T> = {
+  [P in keyof T]?: T[P];
+}
+
+interface Person {
+  name: string;
+  age: number;
+}
+
+type PartialPerson = Partial<Person>;
+
+const person1: PartialPerson = { name: 'Alice' };
+```
+- `Readonly`: Readonly 将类型中的每个属性变为只读。
+```typescript
+type Readonly<T> = {
+  [P in keyof T]: Readonly<T[P]>;
+}
+
+type ReadonlyPerson = Readonly<Person>;
+
+const person2: ReadonlyPerson = {
+  name: 'Bob',
+  age: 30
+};
+
+// person2.name = 'Alice'; // Error: Cannot assign to 'name' because it is a read-only property.
+```
+:::
+::: details 其他实用的映射类型
+- `Pick`: Pick 类型可以从给定类型中选取一部分属性，构造一个新的类型。
+```typescript
+type Pick<T, K extends keyof T> = {
+  [P in K]: T[P];
+}
+
+type PickedPerson = Pick<Person, 'name'>;
+
+const person3: PickedPerson = { name: 'Charlie' };
+```
+- `Record`: Record 类型创建一个类型，其属性名是给定的属性名集，属性值是给定的类型。
+```typescript
+type Record<K extends keyof any, T> = {
+  [P in K]: T;
+}
+
+type StringRecord = Record<'a' | 'b' | 'c', string>;
+
+const stringRecord: StringRecord = {
+  a: 'hello',
+  b: 'world',
+  c: '!'
+};
+```
+:::
+
+### 什么是 TypeScript 的模板字面量类型 ?
+::: details 通过字符串模板字面量创建新的字符串类型
+TypeScript 的模板字面量类型（Template Literal Types）是一种类型操作，它允许我们通过字符串模板字面量创建新的字符串类型。这是从 TypeScript 4.1 开始引入的特性，允许我们通过组合现有的字符串字面量类型来形成新的、更复杂的字符串类型。
+<br>
+<br>
+你可以把模板字面量类型看作是 JavaScript 中字符串模板字面量（Template Literals）的类型版本。它能够动态地生成新的类型，基于现有的字符串类型进行匹配和替换。
+
+```typescript
+type Greeting = 'Hello';
+type Entity = 'world';
+type CompleteGreeting = `${Greeting}, ${Entity}!`;  // 'Hello, world!'
+```
+:::
+#### 补充
+::: details 动态生成类型
+我们可以通过模板字面量类型生成更复杂的数据类型，比如生成 API 的路由、配置等。
+```typescript
+type Route = '/user';
+type Action = 'create' | 'update' | 'delete';
+type Method = `${Route}/${Action}`;
+// Method -> '/user/create' | '/user/update' | '/user/delete'
+```
+:::
+::: details 模式匹配和替换
+TypeScript 模板字面量类型同样支持模式匹配（Pattern Matching）和替换。我们可以通过条件类型（Conditional Types）来实现这种效果。
+```typescript
+type Uppercase<S extends string> = S extends `${infer T}${infer U}` ? `${Uppercase<T>}${Uppercase<U>}` : S;
+type UppercaseHello = Uppercase<'hello'>;  // 'HELLO'
+```
+:::
+::: details 组合与类型检查
+利用模板字面量类型，结合泛型和内置的条件类型，我们可以做到更多复杂的类型检查和组合。
+```typescript
+type ExtractRoute<T extends string> = T extends `${infer R}/${infer A}` ? R : never;
+type RouteUser = ExtractRoute<'/user/create'>;  // '/user'
+```
+:::
+::: details 实际应用场景
+- **API 字符串路径定义**：保证 URL 的一致性和自动化；
+- **前端框架中的状态管理、事件处理**：定义事件名称、状态属性等的类型，更精准地限制其合法值；
+- **国际化处理**：使用模板字面量类型对字符串资源进行更严格的类型定义和检查。
 :::

@@ -5,7 +5,7 @@ export default {
     { text: "JS基础", collapsed: false, items: getItems("JS合集", "JS基础") },
     { text: "JS进阶", collapsed: false, items: getItems("JS合集", "JS进阶") },
     { text: "ES6合集", link: "/JS合集/ES6合集" },
-    { text: "TS合集", link: "/JS合集/TS合集" },
+    { text: "TS合集", collapsed: false, items: getItems("JS合集", "TS合集") },
   ],
 } as any;
 

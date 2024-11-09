@@ -945,7 +945,7 @@ function throwError(message: string): never {
 :::
 
 ### 什么是 TypeScript 的 Function 类型 ?
-::: details Function 类型是一种用于对函数签名进行类型约束的类型标注。
+::: details Function 类型是一种用于对函数签名进行类型约束的类型标注
 它可以帮助开发者在代码中明确指定函数的参数类型以及返回值类型，从而提升代码的可读性、可维护性以及类型安全性。
 :::
 #### 补充
@@ -1006,7 +1006,7 @@ TypeScript 还包含了一些内置的函数类型，如 `Function`、`CallableF
 :::
 
 ### 什么是 TypeScript 的 any 类型 ?
-::: details TypeScript 的 `any` 类型是一个特殊的类型，用来表示可以是任何类型的值。
+::: details TypeScript 的 `any` 类型是一个特殊的类型，用来表示可以是任何类型的值
 当你不确定某个变量会是什么类型，或者你希望类型检查器不对某个变量进行类型检查时，可以使用 `any` 类型。
 ```typescript
 let x: any;
@@ -1501,4 +1501,81 @@ type RouteUser = ExtractRoute<'/user/create'>;  // '/user'
 - **API 字符串路径定义**：保证 URL 的一致性和自动化；
 - **前端框架中的状态管理、事件处理**：定义事件名称、状态属性等的类型，更精准地限制其合法值；
 - **国际化处理**：使用模板字面量类型对字符串资源进行更严格的类型定义和检查。
+:::
+
+### TypeScript 的类型操作符 keyof 有什么作用 ?
+::: details 获取某个对象类型的所有键（key）并生成一个联合类型
+keyof 是 TypeScript 中非常重要的类型操作符。它的主要作用是用来获取某个对象类型的所有键（key）并生成一个联合类型。换句话说，keyof 操作符可以帮助我们从对象类型中提取出键的集合。
+```typescript
+type Person = {
+  name: string;
+  age: number;
+  location: string;
+};
+
+type PersonKeys = keyof Person; // "name" | "age" | "location"
+```
+:::
+#### 补充
+::: details 类型约束
+keyof 操作符非常适合用来约束一个函数的参数类型，使得函数参数必须是对象类型的某个合法键。这样可以增加代码的类型安全性。
+```typescript
+function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+
+const person: Person = { name: "John", age: 30, location: "NY" };
+const name = getProperty(person, "name"); // 正常
+// const invalid = getProperty(person, "invalidKey"); // TS编译错误
+```
+:::
+::: details 结合映射类型
+keyof 操作符还可以和映射类型一起使用，以便创建新的对象类型。在这种情况下，我们可以对某个键集合进行操作并生成新类型。
+```typescript
+type ReadonlyPerson = {
+  readonly [K in keyof Person]: Person[K];
+};
+```
+:::
+::: details 联合类型的拆分
+有时候，keyof 生成的联合类型还可以通过条件类型进一步拆分成单独的类型。
+```typescript
+type UnionToIntersection<U> = 
+  (U extends any ? (k: U) => void : never) extends (k: infer I) => void ? I : never;
+
+type PersonKeysIntersection = UnionToIntersection<keyof Person>; // "name" & "age" & "location"
+```
+:::
+
+### TypeScript 的类型操作符 typeof 有什么作用 ?
+::: details 获取变量或表达式的类型。
+定义复杂类型和进行类型推断
+- 在运行时，用来获取一个值的类型
+```typescript
+let num = 42;
+console.log(typeof num); // 输出 "number"
+```
+- 在静态类型检查时，用来获取一个已有变量的类型，主要用于类型推断
+```typescript
+let num = 42;
+type NumType = typeof num;  // NumType 被推断为 number
+let anotherNum: NumType;    // 这里 anotherNum 的类型就是 number
+
+anotherNum = 24;   // 这是合法的赋值
+// anotherNum = "24" // 这会报错，因为字符串不是 number 类型
+```
+:::
+#### 补充
+::: details 与 keyof 联合使用
+创建动态类型
+```typescript
+const colors = {
+  red: "red",
+  blue: "blue"
+};
+
+type ColorKeys = keyof typeof colors; // ColorKeys 被推断为 "red" | "blue"
+let myColor: ColorKeys = "red";       // 合法赋值
+// myColor = "green";  // 非法赋值，因为"green"不是ColorKeys之一
+```
 :::

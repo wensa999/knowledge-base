@@ -26,7 +26,7 @@ let numbers: number[] = [1, 2, 3];
 let numbers: Array<number> = [1, 2, 3];
 ```
 :::
-::: details tuple 元祖
+::: details tuple 元组
 表示已知数量和类型的数组。
 ```typescript
 let x: [string, number] = ["hello", 10]; // [!code highlight]

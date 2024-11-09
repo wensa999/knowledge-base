@@ -1,5 +1,5 @@
 import { defineConfig } from "vitepress";
-import viteCompress from './config/viteCompress';
+import viteCompress from "./config/viteCompress";
 import nav from "./config/nav";
 import sidebar from "./config/sidebar";
 import socialLinks from "./config/socialLinks";
@@ -7,6 +7,7 @@ import search from "./config/search";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
+  lang: 'zh-Hans',
   title: "knowledge-base",
   description: "wensa 的前端知识库",
   srcDir: "前端",
@@ -30,6 +31,11 @@ export default defineConfig({
         timeStyle: "medium", // 默认 short，medium
       },
     },
+    externalLinkIcon: true,
+    langMenuLabel: "切换语言",
+    darkModeSwitchLabel: "主题",
+    lightModeSwitchTitle: "切换到浅色模式",
+    darkModeSwitchTitle: "切换到深色模式",
     docFooter: {
       prev: "上一页",
       next: "下一页",
@@ -43,8 +49,6 @@ export default defineConfig({
     lineNumbers: true,
   },
   vite: {
-    plugins: [
-      ...viteCompress,
-    ],
+    plugins: [...viteCompress],
   },
 });

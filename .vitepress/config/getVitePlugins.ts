@@ -4,8 +4,18 @@ import AutoNav from "vite-plugin-vitepress-auto-nav"; // 自动生成导航栏�
 export default [
   // https://github.com/Xaviw/vite-plugin-vitepress-auto-nav/blob/master/README-CN.md
   AutoNav({
-    pattern: ["**/!(README|通用技巧).md"],
-  } as any),
+    itemsSetting: {
+      "JS合集": {
+        sort: 0,
+      },
+      "HtmlCss合集": {
+        sort: 1
+      },
+      "其它": {
+        sort: 2
+      }
+    }
+  }),
   // https://github.com/vbenjs/vite-plugin-compression/blob/main/README.zh_CN.md
   viteCompression({
     verbose: true,

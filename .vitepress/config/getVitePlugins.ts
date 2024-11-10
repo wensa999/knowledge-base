@@ -5,15 +5,15 @@ export default [
   // https://github.com/Xaviw/vite-plugin-vitepress-auto-nav/blob/master/README-CN.md
   AutoNav({
     itemsSetting: {
-      "JS合集": {
-        sort: 0,
-      },
-      "HtmlCss合集": {
-        sort: 1
-      },
-      "其它": {
-        sort: 2
-      }
+      "JS合集": { sort: 1 },
+      "JS基础": { sort: 11 },
+      "JS进阶": { sort: 12 },
+      "ES6合集": { sort: 13 },
+      "TS合集": { sort: 14 },
+      "HtmlCss合集": {sort: 2 },
+      "HTML合集": { sort: 21 },
+      "CSS合集": { sort: 22 },
+      "其它": { sort: 3 }
     }
   }),
   // https://github.com/vbenjs/vite-plugin-compression/blob/main/README.zh_CN.md

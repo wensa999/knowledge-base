@@ -11,7 +11,11 @@ export default defineConfig({
   title: "knowledge-base",
   description: "wensa 的前端知识库",
   srcDir: "前端",
-  head: [["link", { rel: "icon", href: "/logo.svg", type: "image/svg+xml" }]],
+  head: [
+    ['meta', { name: 'description', content: '前端知识库' }],
+    ['meta', { name: 'keywords', content: 'vitepress, vite, knowledge-base, wensa, 前端, web, 老文, 博客, 知识库' }],
+    ["link", { rel: "icon", href: "/logo.svg", type: "image/svg+xml" }]
+  ],
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     logo: "/logo.svg",

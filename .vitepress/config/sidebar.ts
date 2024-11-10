@@ -7,6 +7,10 @@ export default {
     { text: "ES6合集", link: "/JS合集/ES6合集" },
     { text: "TS合集", collapsed: false, items: getItems("JS合集", "TS合集") },
   ],
+  "/HtmlCss合集/": [
+    { text: "HTML合集", link: "/HtmlCss合集/HTML合集" },
+    { text: "CSS合集", collapsed: false, items: getItems("HtmlCss合集", "CSS合集") },
+  ]
 } as any;
 
 function getNameByUrl(url: string) {

@@ -24,5 +24,5 @@ pnpm run build
 
 ### 🚩 项目亮点
 - 使用 vitepress 增强 markdown 语法，文档更加清晰明了
-- 左侧边栏配合 fast-glob 自动生成*.md路径，降低冗余
+- nav 与 sidebar 配置自动生成，降低冗余
 - 打包使用 Gzip Brotli 压缩算法对 dist 目录 进行压缩，降低带宽与渲染

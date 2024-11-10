@@ -20,6 +20,7 @@
     "canvas-confetti": "^1.9.3",
     "fast-glob": "^3.3.2",
     "vite-plugin-compression": "^0.5.1",
+    "vite-plugin-vitepress-auto-nav": "^3.0.0",
     "vitepress": "^1.4.1"
   }
 }

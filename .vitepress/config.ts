@@ -1,9 +1,7 @@
 import { defineConfig } from "vitepress";
-import viteCompress from "./config/viteCompress";
-import nav from "./config/nav";
-import sidebar from "./config/sidebar";
 import socialLinks from "./config/socialLinks";
 import search from "./config/search";
+import getVitePlugins from './config/getVitePlugins';
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -21,8 +19,8 @@ export default defineConfig({
     logo: "/logo.svg",
     sidebarMenuLabel: "菜单",
     returnToTopLabel: "返回顶部",
-    nav,
-    sidebar,
+    // nav,
+    // sidebar,
     search,
     socialLinks,
     footer: {
@@ -53,6 +51,6 @@ export default defineConfig({
     lineNumbers: true,
   },
   vite: {
-    plugins: [...viteCompress],
+    plugins: getVitePlugins,
   },
 });

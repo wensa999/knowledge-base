@@ -8,7 +8,7 @@
 ::: details 查看详细
 - `string`：表示字符串。例如：`let name: string = "John"`
 - `number`：表示数字数据，包括整数和浮点数。例如：`let age: number = 30`
-- `boolean`：表示布尔值，只有 true 和 false 两种取值。例如：l`et isActive: boolean = true`
+- `boolean`：表示布尔值，只有 true 和 false 两种取值。例如：`let isActive: boolean = true`
 - `null`：表示空值，通常与 `undefined` 一起使用
 - `undefined`：表示未定义的值
 - `symbol`：表示独一无二的值，主要用于对象属性的唯一标识。例如：`let sym: symbol = Symbol()`

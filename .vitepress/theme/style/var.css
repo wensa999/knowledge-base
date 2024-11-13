@@ -13,12 +13,15 @@
   --vp-c-brand-1: var(--primary-1);
   --vp-c-brand-2: var(--primary-2);
   --vp-c-brand-3: var(--primary-3);
-  
+
   .vp-doc {
     mark {
       background-color: #ffee58;
     }
-    h2,h3,h4,h5 {
+    h2,
+    h3,
+    h4,
+    h5 {
       padding-left: 10px;
       position: relative;
       margin-bottom: 10px;
@@ -26,32 +29,32 @@
 
     h2 {
       margin-top: 24px;
-      border-left: 5px solid #EC407A;
+      border-left: 5px solid #ec407a;
       padding-top: 0px;
       border-top: none;
       .header-anchor {
-        color: #EC407A;
+        color: #ec407a;
       }
     }
     h3 {
       margin-top: 24px;
-      border-left: 5px solid #FFA726;
+      border-left: 5px solid #ffa726;
       .header-anchor {
-        color: #FFA726;
+        color: #ffa726;
       }
     }
     h4 {
       margin-top: 16px;
-      border-left: 3px solid #66BB6A;
+      border-left: 3px solid #66bb6a;
       .header-anchor {
-        color: #66BB6A;
+        color: #66bb6a;
       }
     }
     h5 {
       margin-top: 14px;
-      border-left: 2px solid #A1887F;
+      border-left: 2px solid #a1887f;
       .header-anchor {
-        color: #A1887F;
+        color: #a1887f;
       }
     }
   }
@@ -122,11 +125,15 @@
   border-color: var(--vp-c-red-2);
 }
 
-
 /* 背景增加呼吸灯 */
 @keyframes breathe {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
 }
 
 .image-bg {
@@ -143,12 +150,24 @@
   overflow: hidden;
 }
 
-.danmu1, .danmu2, .danmu3 {
+.danmu1,
+.danmu2,
+.danmu3 {
   position: absolute;
   right: -200%;
   white-space: nowrap;
   animation: slide-left 10s linear infinite;
-  background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet); color: white; padding: 2px;
+  background: linear-gradient(
+    to right,
+    red,
+    orange,
+    yellow,
+    green,
+    blue,
+    indigo,
+    violet
+  );
+  padding: 2px;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -156,18 +175,28 @@
   text-align: center;
 }
 
-
-@media (max-width: 768px) { 
-  .danmu1 { top: -1150px; }
-  .danmu2 { top: -1100px; }
-  .danmu3 { top: -1050px; }
-
+@media (max-width: 768px) {
+  .danmu1 {
+    top: -1150px;
+  }
+  .danmu2 {
+    top: -1100px;
+  }
+  .danmu3 {
+    top: -1050px;
+  }
 }
 
-@media (min-width: 769px) { 
-  .danmu1 { top: -600px; }
-  .danmu2 { top: -500px; }
-  .danmu3 { top: -400px; }
+@media (min-width: 769px) {
+  .danmu1 {
+    top: -600px;
+  }
+  .danmu2 {
+    top: -500px;
+  }
+  .danmu3 {
+    top: -400px;
+  }
 }
 
 @keyframes slide-left {

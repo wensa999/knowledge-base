@@ -138,3 +138,44 @@
   z-index: -1;
   animation: breathe 5s infinite ease-in-out;
 }
+
+.VPHome {
+  overflow: hidden;
+}
+
+.danmu1, .danmu2, .danmu3 {
+  position: absolute;
+  right: -200%;
+  white-space: nowrap;
+  animation: slide-left 10s linear infinite;
+  background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet); color: white; padding: 2px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent; /* 标准属性 */
+  text-align: center;
+}
+
+
+@media (max-width: 768px) { 
+  .danmu1 { top: -1150px; }
+  .danmu2 { top: -1100px; }
+  .danmu3 { top: -1050px; }
+
+}
+
+@media (min-width: 769px) { 
+  .danmu1 { top: -600px; }
+  .danmu2 { top: -500px; }
+  .danmu3 { top: -400px; }
+}
+
+@keyframes slide-left {
+  0% {
+    right: -100%;
+  }
+
+  100% {
+    right: 100%;
+  }
+}

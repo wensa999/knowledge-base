@@ -28,6 +28,6 @@ features:
     title: 亮点
     details: 由浅入深，让您无痛成长。通俗易懂，以提问的方式推出知识点+代码示例，让您醍醐灌顶。知识库涵盖齐全，内容丰富，为您节省时间。
 ---
-
+<Barrage />
 <DataPanel />
 <Confetti />

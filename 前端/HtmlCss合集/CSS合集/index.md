@@ -514,7 +514,7 @@ clip-rect {
 ```
 :::
 
-### CSS 中 transition 和 animation 的区别
+### CSS 中 transition 和 animation 的区别 <Badge type="warning" text="CSS3" />
 - `transition` 是用于定义元素属性变化时的过渡效果。它需要触发某个事件（如鼠标悬停、点击等）来启动。简单来说，`transition` 只能在两个状态之间转换，并且需要一个触发条件。
 - `animation` 提供了更多的控制选项，它允许我们定义关键帧（keyframes），并且可以在复数个状态之间进行变化。`animation` 可以在页面加载时自动开始运行，不需要特定的触发事件。
 ::: details transition
@@ -603,4 +603,170 @@ clip-rect {
   - 使用 CSS 灵活调节: 像 `padding`, `margin`, 和 `border` 属性都可以分别设置不同的方向（如 `padding-left`, `margin-top` 等），帮助实现更复杂的布局。
 - 与响应式设计结合：
   利用盒模型结合 CSS 媒体查询，可以更好地实现响应式设计，根据不同屏幕尺寸灵活调整盒模型的各属性值，保证界面设计在各种设备上的一致性和美观。
+:::
+
+### CSS3 中有哪些新特性 ?
+::: details 盒子模型（Box Model）
+在 CSS3 中，`box-sizing` 属性可以设置为 `content-box` 或 `border-box`。前者是默认值，后者则包括内边距和边框，使得盒子的尺寸计算更直观。可以更好地控制元素的尺寸和边框。
+:::
+::: details 背景与边框（Backgrounds and Borders）
+- 多重背景允许你为一个元素设置多个背景图片，并使用不同的位置和大小。
+- `border-image` 属性可以使用图片作为边框，这使得设计更加灵活和生动。
+:::
+::: details 文本效果（Text Effects）
+- `text-shadow` 可以为文本添加阴影效果，增加视觉层次感。
+- `word-wrap: break-word` 可以在必要时断行，避免长单词溢出容器。
+:::
+::: details 变形和过渡（Transforms and Transitions）
+- `transform` 属性可以对元素进行平移（`translate`）、旋转（`rotate`）、缩放（`scale`）等变形操作。
+- `transition` 属性可以为元素的属性变化设置动画效果，参数包括属性名、持续时间、过渡效果等。
+:::
+::: details 动画（Animations）
+使用 `@keyframes` 规则定义动画的各个关键帧，然后通过 animation 属性引用这些动画。
+:::
+::: details 多列布局（Multi-column Layout）
+通过 `column-count` 和 `column-gap` 等属性，可以简单地将文本内容分为多列。
+:::
+::: details Flexbox 和 Grid 布局
+- Flexbox 布局是一维的，专注于行或列的布局，常用于简单的导航菜单和弹性盒子布局。
+- Grid 布局是二维的，可以同时控制行和列，更适合复杂的布局。
+:::
+::: details 媒体查询（Media Queries）
+媒体查询让开发者可以针对不同设备和屏幕尺寸编写不同的样式，从而实现响应式布局。
+:::
+::: details 自定义属性（CSS 变量）
+使用 `--variable-name` 的格式定义变量，然后通过 `var(--variable-name)` 引用这些变量。适用于重复使用的值，如颜色、字体大小等。
+:::
+::: details 伪类和伪元素
+`:nth-child()` 允许更复杂的元素选择规则，适用于样式交替或循环的情况。
+`::before` 和 `::after` 可以在元素内部添加内容，常用于装饰性效果。
+:::
+
+### 什么是替换元素 ? 说说其概念及计算规则 ?
+::: details 含义
+替换元素是指在CSS中，元素的内容不是由CSS所控制的，而是由外部资源来决定的，例如图像 (`<img>`)、视频 (`<video>`)、嵌入内容 (`<iframe>`) 等。这类元素的内容及尺寸通常是由其自身的属性或外部资源来决定，浏览器根据资源的固有尺寸来渲染这些元素。 
+- `<img>`：显示外部图片。
+- `<video>`：嵌入外部视频。
+- `<object>`：嵌入外部对象资源。
+- `<embed>`：嵌入外部程序或插件。
+- `<iframe>`：嵌入一个文档中的另一个HTML文档。
+:::
+::: details 计算规则
+- **固有尺寸**：替换元素通常会有一个固有尺寸，即资源本身的宽度和高度，如图片的分辨率。
+- **宽度和高度属性**：可以通过CSS或者HTML属性明确设置替换元素的宽高。注意：CSS中的 `width` 和 `height` 属性是用来覆盖固有尺寸的。
+- **默认盒模型**：替换元素通常默认使用内容盒模型（`content-box`），即属性 `box-sizing` 默认为 `content-box`。在这个模型下，宽度和高度不包括内边距和边框。
+- **CSS规则**：可以通过CSS规则对替换元素进行进一步的样式设置，如边框 (`border`)、内边距 (`padding`)、外边距 (`margin`) 等。
+:::
+::: details 补充
+- 注意事项
+  - **在响应式设计中的应用**：替换元素在响应式设计中经常需要使用，如对图片使用百分比的宽高设置，以便在不同设备上适应窗口尺寸。
+  - **兼容性问题**：老旧浏览器对某些替换元素的支持可能存在兼容性问题，需要做额外的处理。
+- 替换元素和非替换元素的对比
+  - **控制内容的不同**：替换元素的内容是外部资源，内容不是由HTML本身的标签和文本定义的。而非替换元素由标签和文本内容组成，完全受CSS控制。
+  - **固有尺寸**：替换元素有固有尺寸，而非替换元素的尺寸完全受CSS控制。
+:::
+
+### iframe 嵌套在页面中时，如何通过子容器改变父容器的宽高和 url 呢 ?
+::: details 父子页面交互
+父页面访问子页面: 通过 `contentWindow` 属性访问子页面的内容和方法。
+```html
+<!-- parent.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Page</title>
+</head>
+<body>
+  <iframe id="childFrame" src="child.html"></iframe>
+  <script>
+    window.addEventListener('message', function(event) {
+      console.log('Received message from parent:', event.data);
+      // 从 data 中获取到子页面的高度和宽度
+      // 重新设置父页面的高度和宽度
+    });
+  </script>
+</body>
+</html>
+```
+子页面访问父页面: 通过 `window.parent` 访问父页面的内容和方法。
+```html
+<!-- child.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Child Page</title>
+</head>
+<body>
+  <script>
+    function sendMessageToParent() {
+      // 传递页面渲染的高度和宽度 给父页面
+      window.parent.postMessage('Hello from Child', '*');
+    }
+  </script>
+  <button onclick="sendMessageToParent()">Send Message to Parent</button>
+</body>
+</html>
+```
+:::
+#### 补充
+::: details URL 替换规则
+子页面 URL 替换: 父页面可以通过更改 `iframe` 的 `src` 属性来替换子页面的 URL。
+```js
+document.getElementById('childFrame').src = 'newChild.html';
+```
+父页面 URL 替换: 子页面可以通过 `window.location.href` 来替换父页面的 URL。
+```js
+window.parent.location.href = 'newParent.html';
+
+window.top.location.href = 'newParent.html';
+```
+:::
+::: details 判断是否为当前容器
+要判断脚本是否在当前容器（即顶层窗口）中运行，可以使用 `window.top` 和 `window.self` 属性。如果它们相等，则当前窗口是顶层窗口。
+```js
+if (window.top === window.self) {
+  console.log('This is the top-level window.');
+} else {
+  console.log('This is an iframe.');
+}
+```
+:::
+::: details 安全性考虑
+当进行跨域父子页面交互时，需要注意以下安全性问题：
+- **使用`postMessage`**：在跨域情况下，建议使用 `window.postMessage` 方法进行安全通信。
+- **验证消息来源**：在接收消息时，验证消息的来源以防止安全漏洞。
+```js
+window.addEventListener('message', function(event) {
+  if (event.origin !== 'https://trusted-origin.com') {
+    return; // 忽略不可信的消息
+  }
+  // 处理可信的消息
+  console.log('Received message:', event.data);
+});
+```
+- **CSP（内容安全策略）**：使用 CSP 头部来限制嵌入内容的来源，减少被恶意攻击的风险。
+```html
+<meta http-equiv="Content-Security-Policy" 
+content="default-src 'self'; frame-src 'self' https://trusted-origin.com;">
+```
+:::
+
+### 什么是物理像素，逻辑像素和像素密度 ? 为什么在移动端开发时需要用到 @3x, @2x 这种图片 ? <Badge type="warning" text="响应式" />
+- 物理像素（Physical Pixel）是设备屏幕上实际存在的最小显示单元。
+- 逻辑像素（Logical Pixel）则是与编程和设计中使用的抽象单位，它与设备独立像素（Device Independent Pixel, DIP）对应。
+- 像素密度（Pixel Density）是每英寸拥有的物理像素数，通常用PPI（Pixels Per Inch）表示。<br><br>
+在移动端开发中使用 @3x, @2x 这种图片，是为了适应不同设备的屏幕分辨率和像素密度，确保在高像素密度的设备上，图片显示依然清晰而不会模糊。
+@2x 和 @3x 是对像素密度为2倍和3倍的设备提供的高分辨率图片资源。
+::: details 补充
+- **物理像素（Physical Pixel）**：这是硬件层面上屏幕实际的物理点。现代设备通常拥有非常高的物理像素密度，比如 iPhones，尤其是带 Retina 显示屏的设备。
+- **逻辑像素（Logical Pixel）**：也叫设备独立像素（Device Independent Pixel，DIP），这是开发和设计时使用的抽象单位，它与物理像素的比例由设备设置决定。例如，iPhone上的逻辑像素与物理像素比例可能是1:2或1:3。
+- **像素密度（Pixel Density）**：即每英寸内的像素数量，通常用PPI表示。像素密度越高，显示效果越细腻。
+- **@2x 和 @3x 图片**：在不同像素密度的设备上，如果使用相同大小的图片，低像素密度的设备上图片会显示清晰，但在高像素密度设备上图片会显得模糊。通过使用 @2x 和 @3x，这些设备可以加载分辨率更高的图片以保持清晰度。例如，@2x 图片的分辨率是标准分辨率的两倍，每个逻辑像素对应2x2个物理像素。
+- **响应式图片**：为不同设备准备合适的图片资源不仅仅是为了清晰度，还有助于优化性能。提供多套图片资源并根据设备的像素密度加载相应的图片，避免了高像素密度设备加载低分辨率图片带来的模糊，同时也避免了低像素密度设备加载高分辨率图片带来的浪费。
+- **CSS 中的实践**：在使用CSS设计时，可以通过媒体查询（media queries）和像素密度特性来为不同设备提供合适的图片资源。例如，可以使用 `background-image` 属性的 `image-set()` 函数来加载不同分辨率的背景图。
+- **影响显示的其他因素**：除了像素密度，设备的色彩深度、显示技术（比如LCD、OLED）等也是影响显示效果和用户体验的重要因素。在设计和开发时需要综合考虑这些方面。
 :::

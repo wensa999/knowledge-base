@@ -5,6 +5,7 @@ export default [
   // https://github.com/Xaviw/vite-plugin-vitepress-auto-nav/blob/master/README-CN.md
   AutoNav({
     itemsSetting: {
+      "快速开始": { hide: true},
       "JS合集": { sort: 1 },
       "JS基础": { sort: 11 },
       "JS进阶": { sort: 12 },

@@ -4,16 +4,18 @@ layout: home
 
 hero:
   name: "knowledge-base"
-  text: "老文的前端知识库"
-  tagline: 老文的前端知识库，让你一看一个不吱声😏
+  text: "老文前端知识库"
+  tagline: 置身剑雨，亦成剑意；用心沉淀，终成剑道。
   image:
     src: /background.svg
     alt: wensa
   actions:
     - theme: brand
+      text: 快速开始
+      link: /快速开始
+      target: _blank
+    - theme: alt
       text: 简单高效
-      # link: /markdown-examples
-      # target: _blank
     - theme: alt
       text: 由浅入深
 
@@ -28,6 +30,6 @@ features:
     title: 亮点
     details: 由浅入深，让您无痛成长。通俗易懂，以提问的方式推出知识点+代码示例，让您醍醐灌顶。知识库涵盖齐全，内容丰富，为您节省时间。
 ---
-<div class="danmu" style="animation-delay: 1s;">置身剑雨，纵为庸才，亦得剑意。</div>
+
 <DataPanel />
 <Confetti />

@@ -770,3 +770,307 @@ content="default-src 'self'; frame-src 'self' https://trusted-origin.com;">
 - **CSS 中的实践**：在使用CSS设计时，可以通过媒体查询（media queries）和像素密度特性来为不同设备提供合适的图片资源。例如，可以使用 `background-image` 属性的 `image-set()` 函数来加载不同分辨率的背景图。
 - **影响显示的其他因素**：除了像素密度，设备的色彩深度、显示技术（比如LCD、OLED）等也是影响显示效果和用户体验的重要因素。在设计和开发时需要综合考虑这些方面。
 :::
+
+### 说说你对 line-height 的理解及其赋值方式 
+::: details 含义
+`line-height` 是 CSS 中一个很重要的属性，它主要用于控制行高，也就是多行文本之间的垂直间距。这个属性对文本的可读性和布局有很大影响。
+:::
+::: details 作用
+`line-height` 的主要作用是定义行与行之间的距离，它不仅影响文本的垂直空间，还能间接作用于元素的高度计算。
+:::
+::: details 常见的 `line-height` 赋值方式
+**数字值**：例如 `line-height: 1.5`，这种方式是一个无单位的乘数，会根据字体大小计算实际的行高。
+
+**百分比**：例如 `line-height: 150%`，这种方式以当前字体大小为基准，设置的百分比值作为行高。
+
+**长度值**：例如 `line-height: 20px`，直接使用具体的长度单位来设置行高。
+
+**关键字**：常见的关键字有 `normal`，浏览器会根据默认算法来计算行高，一般接近 1.2 到 1.4 倍的字体大小。
+:::
+::: details `line-height` 的一些细节和使用技巧
+**继承性**：
+
+`line-height` 是一个继承属性，这意味着它会从父元素继承值。如果你在父元素上设置了 `line-height`，子元素会自动继承这个值，除非子元素有自己定义的 `line-height`。这在布局时特别有用，因为你可以设置一次，全局应用。
+
+
+**合适值的选取**：
+
+在选择 `line-height` 时，通常建议使用无单位的数字值，比如 1.5，这能更好地与不同字体和字号适应。如果使用具体长度（如 `20px`），在响应式设计中可能会遇到一些问题。
+
+
+**行内元素的影响**：
+
+`line-height` 可以被行内元素影响。例如，如果一个 `<span>` 有自己的 `line-height`，它会影响整个行高。这在处理多种字体混排时需要特别注意。
+
+**与 `vertical-align` 的关系**：
+
+`line-height` 的另一个有趣点是与 `vertical-align` 属性的关系。如果你想水平居中文本或图片，通过同时调整 `line-height` 和 `vertical-align` 属性，可以达到很好的效果。
+
+
+**行高塌陷**：
+
+使用 `line-height` 还需要注意的一个问题是行高塌陷。比如，有时候我们设置了一个父元素的 `line-height`，但由于子元素设置了较大的行高，会导致整体的行高被撑开，这在设计布局时需要特别注意和调整。
+:::
+
+### CSS 预处理器 / 后处理器是什么 ? 为什么要使用它们 ? <Badge type="warning" text="前端工程化" />
+> 含义
+
+CSS 预处理器和后处理器是用于提升 CSS 编写和管理效率的工具。
+
+> 作用
+
+CSS 预处理器如 Sass、Less 可提供变量、嵌套、混合等高级功能来编写更具结构性和模块化的 CSS 代码。
+
+CSS 后处理器如 PostCSS 则侧重于通过插件机制自动优化和增强CSS，例如自动添加浏览器前缀等。
+
+这些工具的使用可以使CSS代码更简洁、易维护，同时提升开发效率和项目的可扩展性。
+#### 补充
+::: details CSS 预处理器的功能和优势
+- **变量**：允许你定义变量，以便在整个样式表中复用同一组值，如颜色、字体大小等，从而减少重复定义并提高代码的可维护性。
+- **嵌套**：支持嵌套规则，使代码更加直观，类似于 HTML 结构，从而增加代码的可读性。
+- **混合**：通过混合（`mixin`）功能，允许你定义可复用的代码片段，并且可以带有参数，进一步减少重复代码。
+- **文件拆分**：允许将 CSS 代码拆分成多个文件，便于模块化开发和团队协作。
+:::
+::: details 常见的 CSS 预处理器
+Sass (Syntactically Awesome Style Sheets):
+- 拥有强大的变量、混合、继承等功能；
+- 可以用 .scss 和 .sass 两种不同的语法书写；
+- 广泛支持，社区资源丰富。
+
+Less (Leaner Style Sheets):
+- 语法简洁，学习成本低；
+- 支持 JavaScript 风格的操作，可以动态计算值；
+- 与现有 CSS 完全兼容。
+:::
+::: details CSS 后处理器的功能和优势
+- 自动添加浏览器前缀：通过插件如 Autoprefixer，能自动根据目标浏览器的兼容性需求添加必要的前缀。
+- 优化和压缩：可利用插件进行 CSS 代码的优化和压缩，减少文件大小，提高加载速度。
+- 转译现代 CSS 特性：通过插件，如 cssnext，可以使用未来的 CSS 特性，让代码更具前瞻性。
+:::
+::: details 常见的 CSS 后处理器
+PostCSS：
+
+- 灵活的插件机制，可以根据需求按需添加插件；
+- 插件生态丰富，如 Autoprefixer、cssnano（用于压缩）、postcss-preset-env（未来CSS特性转译）等；
+- 与多种构建工具集成方便，如 Webpack、Gulp。
+:::
+::: details 实践中的应用
+在现代前端开发中，我们通常会结合使用这两类工具。比如，先通过 Sass 预处理器进行编写，实现模块化和复用，随后利用 PostCSS 后处理器进行自动化优化和兼容性处理。
+:::
+
+### ::before 和 :after 的双冒号和单冒号有什么区别 ? <Badge type="warning" text="伪类" />
+`::before` 和 `:after` 是 CSS 的伪元素，用于在元素的内容之前或之后插入额外的内容。
+
+双冒号和单冒号的不同之处在于
+
+双冒号（`::`）是 CSS3 的语法
+单冒号（`:`）是 CSS2 中的旧语法
+浏览器出于向后兼容的原因，同时支持这两种语法。
+
+::: details 补充
+**伪元素与伪类区别**：
+- 伪元素（pseudo-elements）用来选中元素的某一部分内容，如第一个字母、第一个行，或者在内容之前或之后插入内容。典型的伪元素包括 `::before`、`::after`、`::first-letter` 等。
+- 伪类（pseudo-classes）用于选择元素的一种特定状态，如 `:hover`、`:active`、`:nth-child` 等。
+
+**CSS2 与 CSS3 的历史发展**：
+- 在 CSS2 规范中，伪元素仅有单冒号（`:`）语法。
+- 当 CSS3 规范提出时，为了与伪类区分，规定伪元素使用双冒号（`::`）语法。
+- 但是为了向后兼容，单冒号的写法仍然被支持。这种变化旨在提高 CSS 语法的清晰度和可维护性。
+
+**浏览器兼容性问题**：几乎所有现代浏览器都支持双冒号和单冒号语法，但若需要支持非常老旧的浏览器，如 IE8 及更早版本，建议使用单冒号语法。
+
+**实践应用**：利用 `::before` 和 `::after` 伪元素，可以在不修改 HTML 结构的情况下，进行页面视觉效果的增强，例如图标、修饰符等。
+```css
+.example::before {
+  content: "★";
+  color: gold;
+  margin-right: 5px;
+}
+.example::after {
+  content: "Read More";
+  color: blue;
+}
+```
+:::
+
+### Sass、Less 是什么 ? 为什么要使用它们 ?
+Sass 和 Less 是两种动态样式表语言（也被称为CSS预处理器），它们被用于编写更简洁、可维护和灵活的CSS代码。通过使用 Sass 和 Less，开发者能够利用变量、嵌套规则、混合、运算以及函数等特性，极大地提高了CSS的可重用性和扩展性。
+#### 补充
+::: details Sass 和 Less 的定义
+**Sass（Syntactically Awesome Stylesheets）**：是由 Hampton Catlin 和 Natalie Weizenbaum 开发的一种 CSS 预处理器。Sass 有两种语法，缩进式语法（.sass 文件）和 SCSS 语法（.scss 文件），其中 SCSS 是 Sass 的扩展，会更接近 CSS 的语法。
+
+**Less（Leaner Style Sheets）**：是由 Alexis Sellier 开发的 CSS 预处理器。Less 允许开发者以更动态的方式编写 CSS。在语法上，Less 与 CSS 非常接近，减少了学习成本。
+:::
+::: details 为什么使用 Sass 和 Less
+**变量**：通过变量，可以减少重复代码，便于全局修改。例如，定义颜色变量，一个地方改动，全局生效。
+
+**嵌套**：支持嵌套结构，让样式表更具层次性和可读性。有点像编写HTML结构，通过嵌套，可以更清晰地表达层级关系。
+
+**混合（Mixins）**：把一段可复用的样式定义成一个混合，这样在使用时可以像调用函数一样，避免重复撰写冗长的属性集合。
+
+**运算**：能够进行数学运算，使得样式的编写更灵活，比如计算长度、宽度、边距、填充等。
+
+**继承**：通过继承来简化代码，减少冗余，增强样式的可维护性。
+
+**函数**：支持定义自己的函数，对样式进行逻辑处理和计算，使得样式更加智能化。
+:::
+::: details 实际应用中的好处
+**提高开发效率**：重复代码少了，创建和维护样式的时间显著减少。
+
+**提升样式一致性**：通过预处理器的特性，避免了样式表的分散和凌乱，全面提升了样式的一致性。
+
+**增强代码可维护性**：当需要改变某个全局变量（如主色调）时，只需要改变一处即可，无需找到每一个地方逐一修改。
+
+**分工协作更轻松**：预处理器文件可以分模块管理，团队成员可以各自负责一部分，提升协作性。
+:::
+::: details 相互比较
+**语法差异**：Sass 有两种语法(Sass 和 SCSS)，而 Less 只有一种。SCSS 与 CSS 十分相似，学习曲线较平缓。
+
+**社区支持**：Sass 的社区贡献较活跃，尤其在一些新特性和组件库的支持上（例如 Bootstrap 选择了 Sass）。
+
+**功能特性**：虽然两者具备众多相似的特性，但Sass在某些高级功能（如函数和高级选择器的支持）上表现更加突出。
+:::
+
+### 说说你对媒体查询的理解 ? <Badge type="warning" text="响应式" />
+媒体查询（Media Query）是 CSS3 中提供的一种功能强大的机制，用于针对不同的设备类型或设备特性应用不同的样式。
+
+通过媒体查询，我们可以根据设备的宽度、高度、分辨率、方向等条件，加载不同的 CSS 样式表，从而实现响应式设计。
+
+响应式设计指的是一个网站能根据用户所使用设备的不同，实现自动调整布局和样式，以提供最佳的用户体验。
+#### 补充
+::: details 使用方法
+媒体查询的语法相对简单，常见用法有内联样式、`link`标签、和`import`语句。
+::: code-group
+```css [直接在CSS文件中使用]
+@media (min-width: 600px) {
+  body {
+    background-color: lightblue;
+  }
+}
+```
+```html [通过link标签]
+<link rel="stylesheet" media="screen and (max-width: 600px)" href="style.css">
+```
+```js [使用import语句]
+@import url("style.css") screen and (max-width: 600px);
+```
+:::
+::: details 媒体特性
+除了屏幕宽度和高度，媒体查询还支持多种其他特性。
+- `aspect-ratio`: 元素的宽高比
+- `resolution`: 设备的分辨率
+- `orientation`: 设备的方向（横向或纵向）
+- `color`: 设备是否支持颜色，以及颜色深度
+:::
+::: details 逻辑操作符
+媒体查询支持逻辑操作符比如 `and`, `not`, 和 `only`，用于组合和否定条件
+```css
+@media screen and (min-width: 600px) and (max-width: 800px) {
+  body {
+    background-color: yellow;
+  }
+}
+```
+:::
+::: details 移动优先设计
+在响应式设计中，“移动优先”是一种推荐的实践方式。即先设计移动端的样式，再通过媒体查询针对更大屏幕进行增强。
+```css
+/* 默认样式：移动端优先 */
+body {
+  font-size: 14px;
+}
+
+/* 针对大屏幕的增强 */
+@media (min-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+}
+```
+:::
+::: details 适配不同设备
+通过媒体查询，我们可以轻松适配各种设备，包括手机、平板、桌面电脑等。
+```css
+/* 手机设备 */
+@media (max-width: 480px) {
+  body {
+    background-color: pink;
+  }
+}
+
+/* 平板设备 */
+@media (min-width: 481px) and (max-width: 1024px) {
+  body {
+    background-color: lightgreen;
+  }
+}
+
+/* 桌面电脑 */
+@media (min-width: 1025px) {
+  body {
+    background-color: lightblue;
+  }
+}
+```
+:::
+
+### 说说你对 CSS 工程化的理解 ? <Badge type="warning" text="工程化" />
+CSS 工程化，顾名思义就是将 CSS 开发过程中的相关问题，从工程角度去解决，使得 CSS 开发更符合工程化的标准、更高效。核心目的就是**提高开发效率、维护性和可扩展性**。在实际使用中，通常会用到以下几个技术和方法：
+
+**模块化**：将 CSS 按照模块拆分，比如使用 BEM（Block Element Modifier）命名法，或采用 Sass、LESS 等预处理器来实现模块化开发。
+
+**自动化工具**：使用工具如 Webpack、Gulp 进行资源打包、自动化构建，减少人为错误，提升工作效率。
+
+**规范化**：制定和遵守 CSS 编码规范，保持代码风格一致，便于团队协作和代码审查。
+
+**预处理器和后处理器**：预处理器（如 Sass、LESS）可以让 CSS 具备编程语言的一些特性，而后处理器（如 PostCSS）可以对生成的 CSS 进行优化和处理。
+
+**组件化**：通过 CSS-in-JS 或者 CSS Modules 等技术手段，将样式与组件的逻辑更紧密地结合，便于维护和复用。
+::: details 补充
+**1、CSS Modules 和 Scoped CSS**：
+- CSS Modules：通过模块化的方式，让每个 JavaScript 文件都有独立的 CSS，避免了全局命名冲突。
+- Scoped CSS：如 Vue 和 Svelte 等框架，允许在组件内部写样式并让样式只作用于当前组件。
+
+**2、PostCSS 和 Autoprefixer**：
+- PostCSS 是一个强大的工具，可以使用各种各样的插件实现不同的功能，例如自动添加浏览器前缀、压缩 CSS 代码等。
+- Autoprefixer：可以根据目标浏览器的不同，自动为 CSS 属性添加前缀，保持兼容性。
+
+**3、CSS-in-JS**：
+这种方法将 CSS 样式写在 JavaScript 里，通过 JavaScript 动态生成样式。常见的库有 Styled-components、Emotion 等。它们提供了更强的动态和条件样式能力。
+
+**4、静态分析和代码检查**：
+使用工具如 Stylelint 来进行静态分析和代码质量检查，这些工具可以捕获潜在问题并确保代码风格的一致性。
+
+**5、构建和优化**：
+使用 Webpack、Gulp 等工具进行构建和打包。通过 Tree Shaking、代码压缩等手段，减少 CSS 文件的体积，提高加载速度。
+
+**6、探索新标准**：
+当前已有一些 CSS 新标准和提案，如 CSS Variables、Grid Layout 等，这些新特性可以使 CSS 写法更加灵活和强大。
+:::
+
+### z-index 属性在什么情况下会失效 ?
+元素的定位方式不是 `position:absolute`、`position:relative`、`position:fixed` 或 `position:sticky`。
+
+`z-index` 值设置为 `auto` 值。
+
+元素不在同一个堆叠上下文中。
+
+::: details 补充
+**堆叠上下文（stacking context）**
+
+当一个元素拥有特定的 CSS 属性时，会创建一个新的堆叠上下文。新堆叠上下文中的子元素会按照它们的 `z-index` 属性在父亲堆叠上下文之中进行相对的排列。以下这些情况都会创建新的堆叠上下文：
+- 设置了 `position` 属性为 `absolute`、`relative`、`fixed` 或 `sticky` 并且 `z-index` 不为 `auto`。
+- 父元素设置了 `transform`、`opacity`、`filter`、`will-change`、`perspective`、`clip-path` 等特性。
+
+**自动 `z-index`**
+
+当 `z-index` 为 `auto` 时，元素会遵循文档流的顺序和兄弟元素在当前堆叠上下文中的位置，而不允许任何自定义的堆叠顺序。
+
+**定位 `context`**
+- `z-index` 只对那些有明确定位的元素生效，这些定位通常指的是 `position: relative、absolute、fixed 或 sticky`。
+- 如果元素的定位方式是 `static` 或没有指定 `position`，那么 `z-index` 是不生效的。
+
+**实际应用**
+- 在实际的 CSS 开发中，通常会通过工具（如浏览器的开发者工具）调试 `z-index` 的问题。如果发现 `z-index` 属性没有生效，可以逐步检查上述几点来排查问题。
+- `z-index` 相关问题时常出现于复杂布局时，比如多层弹窗、浮动元素等。当我们明确了堆叠上下文的概念，就能更好地进行调试。
+:::

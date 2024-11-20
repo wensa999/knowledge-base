@@ -1224,3 +1224,123 @@ button {
 这能确保按钮的字体和内边距会随着父元素的字体大小变化进行调整。
 :::
 
+### 如何根据设计稿进行移动端适配 ? <Badge type="warning" text="响应式" />
+根据设计稿进行移动端适配的关键在于灵活运用CSS和媒体查询来响应不同的屏幕尺寸及设备类型。
+
+- **使用流式布局**：避免使用固定宽度，采用百分比来定义元素的宽度。
+- **媒体查询**：通过 CSS 的 media query 根据不同的屏幕宽度和设备类型调整样式。
+- **视口单位**：利用 `vw`、`vh` 等视口单位定义尺寸，以适应不同设备。
+- **弹性单位**：使用 `rem` 或 `em` 来定义元素的尺寸，确保字体等比例缩放。
+- **图片适配**：使用灵活的百分比宽度或者 `srcset` 属性，使图片能在各尺寸设备上正常显示。
+- **测试与调试**：在实际设备上或模拟器中进行测试，确保在各种环境下都能正常显示。
+
+::: details 补充
+- **CSS框架**
+利用 CSS框架 如 Bootstrap、Foundation，可以快速实现响应式设计，这些框架内置了很多用于移动端适配的工具和样式。
+- **视口 `meta` 标签**
+添加视口meta标签来控制布局和缩放行为。
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+```
+- **Flexbox和Grid布局**
+现代CSS布局方式如Flexbox和CSS Grid在处理响应式设计时非常有用，可以大大简化布局代码。例如，使用Flexbox可以轻松实现元素的自适应排列。
+- **响应式图片**
+使用`<picture>`元素和`srcset`属性来加载不同分辨率的图片，从而提高加载效率和视觉效果。
+```html
+<picture>
+  <source srcset="small.jpg" media="(max-width: 600px)">
+  <source srcset="large.jpg" media="(min-width: 601px)">
+  <img src="default.jpg" alt="Example Image">
+</picture>
+```
+- **JavaScript响应式设计**
+有时通过 CSS 实现可能不够，我们可以利用JavaScript来辅助进行更复杂的响应式调整。
+```js
+window.addEventListener('resize', function() {
+  if (window.innerWidth < 600) {
+    document.body.style.backgroundColor = 'lightblue';
+  } else {
+    document.body.style.backgroundColor = 'white';
+  }
+});
+```
+- **使用高倍图像**
+考虑到高DPI屏幕（如视网膜屏），使用更高分辨率的图像来确保在这些设备上的显示质量。
+:::
+
+### 说说响应式设计的概念及基本原理 ? <Badge type="warning" text="响应式" />
+::: details 含义及作用
+响应式设计（Responsive Design）是一种网页设计方法，它使网页能够在各种设备和窗口或屏幕尺寸上良好地显示和操作。
+
+核心目标是提供良好的用户体验，不论用户使用的是PC、平板还是手机。
+:::
+::: details 基本原理
+响应式设计的基本原理是通过使用灵活的网格布局、可调整的图像和媒体查询，根据设备的特征自动调整网页的布局。这里主要有几个关键点：
+
+- 灵活的网格布局：使用百分比而不是固定的像素来定义页面元素的宽度。
+- 可调整的图像：根据设备窗口大小动态调整图像尺寸，避免溢出或失真。
+- 媒体查询：CSS3提供的功能，根据不同的屏幕尺寸和设备类型应用不同的样式规则以适应不同的显示环境。
+:::
+::: details 补充
+**视口（Viewport）设置**：
+在响应式设计里，HTML的`<meta>`标签通常用于设置视口，使得页面宽度和缩放符合设备。
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+```
+**流动布局（Fluid Layouts）**：
+使用百分比、视口宽度（`vw`）或视口高度（`vh`）等相对单位，而不是固定宽度。
+```css
+.container {
+  width: 80%;
+}
+```
+**媒体查询（Media Queries）**：
+通过CSS的媒体查询，可以分别为不同的设备或屏幕尺寸定义不同的样式。
+```css
+@media (max-width: 600px) {
+  .container {
+    width: 100%; /* 当屏幕宽度小于600px时，.container的宽度将会被设置为100%。 */
+  }
+}
+```
+**弹性图片与视频**：
+为了保证图片和视频的大小能够自适应，通常会设置最大宽度为100%，这样它们就不会溢出容器。
+```css
+img {
+  max-width: 100%;
+  height: auto;
+}
+```
+**设计模式**： 在实际设计中，我们常用“移动优先”设计，即首先设计适应小屏幕的页面，然后逐步适应大屏幕。这种方法有助于确保关键功能在所有设备上都能良好地呈现。还可以搭配 Flexbox 或 CSS Grid 等现代布局工具，以更灵活和高效地实现响应式设计。
+:::
+
+### 说说网页元素的层叠顺序 ?
+网页元素的层叠顺序主要由 CSS 中的 **`z-index`** 属性决定。`z-index` 的值越大，元素在堆叠顺序中就越靠前。
+
+需要注意的是，`z-index` 只有在元素有定位属性（`position` 为 `relative`、`absolute`、`fixed`或`sticky`）时才会生效。如果元素没有指定 `z-index` 或者 `z-index` 值相同，则它们的层叠顺序取决于它们**在 DOM 树中的顺序**，**后面的元素会覆盖前面的元素**。
+
+::: details 补充
+- **默认层叠顺序**：
+在没有指定 `z-index` 的情况下，浏览器会按照元素在DOM树中出现的顺序进行堆叠，DOM树中靠后的元素层级更高。
+
+- **层叠上下文**：
+`z-index` 属性的工作是相对当前层叠上下文来说的。新层叠上下文可以通过某些特定属性创建，比如：
+
+  - `position` 为 `absolute`、`relative`、`fixed` 并且 `z-index` 不为 `auto`。
+  - `transform` 非 `none` 或 `filter` 非 `none`。
+  - `opacity` 小于 1。
+
+- **全局与局部 z-index**：
+每个独立的层叠上下文内部元素的 `z-index` 值只在该上下文内部比较，换句话说，子元素的 `z-index` 无法超越父层叠上下文的 `z-index`。
+
+- **层叠上下文的创建规则**：
+层叠上下文不仅由于 `z-index` 创建，许多 CSS 属性也会创建层叠上下文，例如：
+
+使用 `transform`、`opacity`、`filter`、`perspective`、`clip-path`等样式。
+
+- **CSS优先级和继承**：
+在实际项目中，还需要考虑不同选择器的优先级与继承关系。更高优先级的样式会覆盖更低优先级的样式，不过 `z-index` 值的叠加与选择器的优先级无关。
+
+- **实际布局问题**：
+理解并正确应用 `z-index` 和层叠上下文是前端开发中解决元素重叠问题的关键。调试网页时，可以通过浏览器自带的开发者工具（如Chrome的开发者工具）观察和修改元素的 `z-index`，快速定位和解决布局问题。
+:::

@@ -13,7 +13,7 @@ hero:
     - theme: brand
       text: 快速开始
       link: /快速开始
-      target: _blank
+      target: _self
     - theme: alt
       text: 简单高效
     - theme: alt

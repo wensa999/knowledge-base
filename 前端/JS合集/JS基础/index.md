@@ -1,3 +1,9 @@
+---
+title: JS合集
+description: 数据类型, 作用域, 闭包, 原型链, 事件处理, DOM 操作, 定时器, 异步编程（如回调函数）以及常见的内置对象和方法
+keywords: [数据类型, 作用域, 闭包, 原型链, 事件处理, DOM 操作, 定时器, 异步编程（如回调函数）以及常见的内置对象和方法]
+---
+
 ## JavaScript基础
 ::: tip 主要考察点
 数据类型、作用域、闭包、原型链、事件处理、DOM 操作、定时器、异步编程（如回调函数）以及常见的内置对象和方法。
@@ -113,8 +119,10 @@ import('example.js').then(({ default: example }) => {
 #### DOM (Document Object Model) 文档对象模型
 针对 HTML 和 XML 文档的 API (应用程序编程接口)
 ##### DOM 的含义
-DOM 描绘了一个层次化的节点树,允许开发人员添加、移除和修改页面的某一部分。<br>
-简单来说, 它就是把网页内容转换成 JavaScript 可以操作的对象。<br>
+DOM 描绘了一个层次化的节点树,允许开发人员添加、移除和修改页面的某一部分。
+
+简单来说, 它就是把网页内容转换成 JavaScript 可以操作的对象。
+
 ##### DOM 的主要特点
 - 它将文档解析为一个由节点和对象组成的结构集合
 - 它定义了文档的结构, 以及如何访问和操作文档
@@ -139,8 +147,10 @@ DOM 描绘了一个层次化的节点树,允许开发人员添加、移除和修
 #### BOM (Browser Object Model) 浏览器对象模型
 针对浏览器的 API
 ##### BOM 的含义
-BOM 提供了独立于内容而与浏览器窗口进行交互的对象。<br>
-由于 BOM 主要涉及控制浏览器、与用户交互等操作, 因此它也被称为浏览器对象模型。<br>
+BOM 提供了独立于内容而与浏览器窗口进行交互的对象。
+
+由于 BOM 主要涉及控制浏览器、与用户交互等操作, 因此它也被称为浏览器对象模型。
+
 简单来说, 它就是浏览器提供的用于操作浏览器的接口。
 #####  BOM 的主要组成部分
 - `window` 对象: JavaScript 层级中的顶层对象, 表示浏览器窗口
@@ -230,8 +240,10 @@ delete Object.prototype; // 抛出错误
 - 提高编译器效率，增加运行速度。
 - 为未来新版本的 JavaScript 做好铺垫。
 #### 拓展
-在类和模块中，严格模式会自动启用。<br>
-使用 "use strict" 可以帮助我们写出更加规范、安全的代码，并且可以在开发阶段就发现一些潜在的问题。<br>
+在类和模块中，严格模式会自动启用。
+
+使用 "use strict" 可以帮助我们写出更加规范、安全的代码，并且可以在开发阶段就发现一些潜在的问题。
+
 在现代 JavaScript 开发中，特别是使用 ES6 模块或类时，严格模式已经成为默认行为。
 
 ### JavaScript 中 substring 和 substr 函数的区别是什么 ?
@@ -269,7 +281,8 @@ console.log(str.substr(5, 2));    // 输出: ", "
 > [!TIP] 可以使用更现代的 `slice` 方法来平替 `substring` 方法
 
 ### JavaScript 数组的 map 和 forEach 函数中能否通过 break 等语法结束循环 ?
-在 JavaScript 中，`map` 和 `forEach` 方法中是不能直接使用 `break` 或 `continue` 语句来结束循环的。<br>
+在 JavaScript 中，`map` 和 `forEach` 方法中是不能直接使用 `break` 或 `continue` 语句来结束循环的。
+
 这是因为 `map` 和 `forEach` 是高阶函数,它们的设计初衷就是要遍历整个数组。
 #### 其他终止循环的方法
 ::: details `forEach` 中抛出一个自定义异常，然后在异常捕获块中终止循环
@@ -355,7 +368,8 @@ console.log(fruits); // 输出: ['apple', 'banana']
 > [!CAUTION] `pop()` 方法处理空数组时要小心，因为它返回 `undefined`
 :::
 ::: details 使用 `splice()` 方法
-更加灵活<br>
+更加灵活
+
 第一个参数 -1 表示从数组末尾开始，第二个参数 1 表示删除一个元素
 ```js
 let removedFruits = fruits.splice(-1, 1);
@@ -364,7 +378,8 @@ console.log(fruits); // 输出: ['apple', 'banana']
 ```
 :::
 ::: details 使用 `slice()` 方法
-如果不想修改原数组，可以使用 slice() 方法创建一个新数组<br>
+如果不想修改原数组，可以使用 `slice()` 方法创建一个新数组
+
 会有额外的内存开销
 ```js
 let newFruits = fruits.slice(0, -1);
@@ -383,7 +398,8 @@ console.log(fruits); // 输出: ['apple', 'banana']
 ### 如何判断网页元素是否到达可视区域 ?
 通常用于实现懒加载、无限滚动或者触发动画等场景中。
 ::: details 使用 `Intersection Observer API`
-既高效又简单、可以异步地观察目标元素与其祖先元素或视口的交叉状态<br>
+既高效又简单、可以异步地观察目标元素与其祖先元素或视口的交叉状态
+
 性能好，不会阻塞主线程，而且使用起来相对简单
 ```js
 const observer = new IntersectionObserver((entries) => {
@@ -399,9 +415,12 @@ observer.observe(target);
 ```
 :::
 ::: details `getBoundingClientRect()` 方法
-更精确的控制、兼容旧版浏览器<br>
-这个方法返回元素的大小及其相对于视口的位置<br>
-如果在滚动事件中频繁调用，可能会影响性能<br>
+更精确的控制、兼容旧版浏览器
+
+这个方法返回元素的大小及其相对于视口的位置
+
+如果在滚动事件中频繁调用，可能会影响性能
+
 可以使用节流（`throttle`）或防抖（`debounce`）技术来限制函数的调用频率，以避免过度消耗性能。
 ```js
 function isElementInViewport(el) {
@@ -421,7 +440,8 @@ if (isElementInViewport(element)) { // 使用
 ```
 :::
 ::: details 使用 `Element.checkVisibility()` 方法
-相对较新的 API，可以直接检查元素是否可见<br>
+相对较新的 API，可以直接检查元素是否可见
+
 需要注意浏览器兼容性问题
 ::: code-group
 ```js [基本用法]
@@ -441,8 +461,10 @@ element.checkVisibility({
 
 ### JavaScript 操作数组元素的方法有哪些 ?
 ::: details 添加: `push()`、`unshift()`、`splice()`
-`push()`: 在数组末尾添加一个或多个元素。<br>
-`unshift()`: 在数组开头添加一个或多个元素。<br>
+`push()`: 在数组末尾添加一个或多个元素。
+
+`unshift()`: 在数组开头添加一个或多个元素。
+
 `splice()`: 在指定位置添加元素。
 ```js
 const arr = [1, 2, 3];
@@ -452,7 +474,8 @@ arr.splice(2, 0, 1.5); // [0, 1, 1.5, 2, 3, 4]
 ```
 :::
 ::: details 修改: `fill()`、`copyWithin()`
-`fill()`: 用一个固定值填充数组中从起始索引到终止索引的全部元素。<br>
+`fill()`: 用一个固定值填充数组中从起始索引到终止索引的全部元素。
+
 `copyWithin()`: 将数组中的一部分复制到同一数组中的另一个位置，并返回它，而不改变数组的长度。
 ```js
 let arr = [1, 2, 3, 4, 5];
@@ -462,8 +485,10 @@ console.log(arr); // 输出: [4, 5, 3, 4, 5]
 ```
 :::
 ::: details 删除: `pop()`、`shift()`、`splice()`
-`pop()`: 删除数组最后一个元素。<br>
-`shift()`: 删除数组第一个元素。<br>
+`pop()`: 删除数组最后一个元素。
+
+`shift()`: 删除数组第一个元素。
+
 `splice()`: 删除指定位置的元素。
 ```js
 const arr = [1, 2, 3, 4];
@@ -473,10 +498,14 @@ arr.splice(1, 1); // [2] 删除索引1处的一个元素
 ```
 :::
 ::: details 查找: `indexOf()`、`lastIndexOf()`、`includes()`、`find()`、`findIndex()`
-`indexOf()`: 返回指定元素在数组中的第一个索引，如果不存在则返回 -1。<br>
-`lastIndexOf()`: 返回指定元素在数组中的最后一个索引，如果不存在则返回 -1。<br>
-`includes()`: 判断数组是否包含指定的元素，返回布尔值。<br>
-`find()`: 返回符合条件的第一个元素。<br>
+`indexOf()`: 返回指定元素在数组中的第一个索引，如果不存在则返回 -1。
+
+`lastIndexOf()`: 返回指定元素在数组中的最后一个索引，如果不存在则返回 -1。
+
+`includes()`: 判断数组是否包含指定的元素，返回布尔值。
+
+`find()`: 返回符合条件的第一个元素。
+
 `findIndex()`: 返回符合条件的第一个元素的索引。
 ```js
 const arr = [1, 2, 3, 4];
@@ -488,7 +517,8 @@ arr.findIndex(num => num > 2); // 2
 ```
 :::
 ::: details 遍历: `forEach()`、`map()`
-`forEach()`: 对数组中的每个元素执行一次提供的函数。<br>
+`forEach()`: 对数组中的每个元素执行一次提供的函数。
+
 `map()`: 创建一个新数组，其结果是对原数组中的每个元素执行一次提供的函数后的返回值。写 React 最常用的数组方法
 ```js
 const arr = [1, 2, 3];
@@ -497,8 +527,10 @@ const newArr = arr.map(num => num * 2); // [2, 4, 6]
 ```
 :::
 ::: details 筛选 : `filter()`、`every()`、`some()`
-`filter()`: 创建一个新数组，其包含通过所提供函数实现的测试的所有元素。<br>
-`every()`: 测试数组的所有元素是否都通过了指定函数的测试。如果是，返回 `true`，否则返回 `false`。<br>
+`filter()`: 创建一个新数组，其包含通过所提供函数实现的测试的所有元素。
+
+`every()`: 测试数组的所有元素是否都通过了指定函数的测试。如果是，返回 `true`，否则返回 `false`。
+
 `some()`: 测试数组中的某些元素是否至少有一个通过了指定函数的测试。如果是，返回 `true`，否则返回 `false`。
 ```js
 const arr = [1, 2, 3, 4];
@@ -623,16 +655,21 @@ for (const [index, value] of arr.entries()) {
 
 ### JavaScript 如何使用 for...of 遍历对象 ?
 #### 回答
-<mark>`for...of` 语句不能直接用于遍历对象的。</mark><br>
+<mark>`for...of` 语句不能直接用于遍历对象的。</mark>
 
 #### 原因
-首先，`for...of` 循环是用来遍历可迭代对象（ iterable objects ）的。<br>
-然而，普通的 JavaScript 对象默认是不可迭代的。<br>
-这就是为什么你不能直接使用 `for...of` 来遍历一个普通对象。<br>
+首先，`for...of` 循环是用来遍历可迭代对象（ iterable objects ）的。
+
+然而，普通的 JavaScript 对象默认是不可迭代的。
+
+这就是为什么你不能直接使用 `for...of` 来遍历一个普通对象。
+
 #### 解决方案
-然而，我们可以通过一些方法来间接地实现这一目标，<br>
-比如使用 `Object.keys`、`Object.values` 或 `Object.entries` 将对象的属性转换为数组，<br>
-然后使用 `for...of` 进行遍历, 这里原理是数组是可迭代对象。<br>
+然而，我们可以通过一些方法来间接地实现这一目标，
+
+比如使用 `Object.keys`、`Object.values` 或 `Object.entries` 将对象的属性转换为数组，
+
+然后使用 `for...of` 进行遍历, 这里原理是数组是可迭代对象。
 #### 代码示例
 ::: details `Object.keys()`
 ::: code-group
@@ -656,7 +693,8 @@ for (const [key, value] of Object.entries(obj)) {
 ```
 :::
 ::: details 强行使用 `for...of`
-但是真的想使用 `for...of` 循环，也可以通过给对象添加 `Symbol.iterator` 属性来使其可迭代<br>
+但是真的想使用 `for...of` 循环，也可以通过给对象添加 `Symbol.iterator` 属性来使其可迭代
+
 > [!CAUTION] 这样做改变了对象的结构，可能会带来一些意想不到的副作用
 ```js
 const obj = { a: 1, b: 2, c: 3 };
@@ -673,10 +711,13 @@ for (const [key, value] of obj) {
 ```
 :::
 #### 总结
-- 在遍历对象时，需要注意性能问题。<br>
-对于大型对象，使用 `for...in` 循环可能会更高效，因为它不需要先创建一个数组。<br>
+- 在遍历对象时，需要注意性能问题。
+
+对于大型对象，使用 `for...in` 循环可能会更高效，因为它不需要先创建一个数组。
+
 但是 `for...in` 循环会遍历原型链上的属性，所以可以使用 `Object.hasOwnProperty()` 方法来检查属性是否是对象自身的属性。
-- 在日常开发中，推荐使用 `Object.entries()`<br>
+- 在日常开发中，推荐使用 `Object.entries()`
+
 因为它既简洁又灵活，而且它是相对安全，关注对象本身属性的
 
 
@@ -685,9 +726,10 @@ for (const [key, value] of obj) {
 <mark>`const` 声明的对象，它的属性是可以修改的。</mark>
 
 #### 原因
-`const` 关键字确实创建了一个常量，但这个"常量"指的是**变量标识符的引用**，而不是它所指向的值。<br>
+`const` 关键字确实创建了一个常量，但这个"常量"指的是**变量标识符的引用**，而不是它所指向的值。
 
-对于基本数据类型（如数字、字符串），`const` 确实会阻止值的改变。<br>
+对于基本数据类型（如数字、字符串），`const` 确实会阻止值的改变。
+
 对于对象和数组这样的引用类型，情况就不同了。
 ::: details 代码示例
 ```js
@@ -699,7 +741,8 @@ myObject = { name: "Charlie" }; // 这会抛出错误 // [!code error]
 // 因为 const 保证的是内存地址不变
 // 而对象的属性存储在堆内存中，修改属性并不会改变对象本身的内存地址
 ```
-如果真的想创建一个完全不可变的对象，可以使用 `Object.freeze()` 方法。<br>
+如果真的想创建一个完全不可变的对象，可以使用 `Object.freeze()` 方法。
+
 但是这种方法仅冻结对象的第一层属性。深层冻结需要配合递归。
 :::
 

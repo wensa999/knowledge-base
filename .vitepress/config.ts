@@ -11,7 +11,7 @@ export default defineConfig({
   srcDir: "前端",
   head: [
     ['meta', { name: 'description', content: '前端知识库' }],
-    ['meta', { name: 'keywords', content: 'vitepress, vite, knowledge-base, wensa, 前端, web, 老文, 博客, 知识库' }],
+    ['meta', { name: 'keywords', content: 'vitepress, vite, knowledge-base, wensa, 前端, web, 老文, 博客, 知识库, 面试宝典' }],
     ["link", { rel: "icon", href: "/logo.svg", type: "image/svg+xml" }]
   ],
   themeConfig: {

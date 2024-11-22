@@ -1,3 +1,9 @@
+---
+title: TS合集
+description: 原型继承, this 关键字的绑定, 事件循环与任务队列, Promise 和 async/await, 函数式编程, 模块化机制, 内存管理以及性能调优技巧
+keywords: [原型继承, this 关键字的绑定, 事件循环与任务队列, Promise 和 async/await, 函数式编程, 模块化机制, 内存管理以及性能调优技巧]
+---
+
 ## TypeScript 合集
 ::: tip 主要考察点
 原型继承、this 关键字的绑定、事件循环与任务队列、Promise 和 async/await、函数式编程、模块化机制、内存管理以及性能调优技巧。
@@ -251,7 +257,8 @@ type ColorfulCircle = Colorful & Circle; // 交叉类型是使用 & 运算符定
 ```
 :::
 ::: details 泛型对象类型
-TypeScript 还支持泛型对象类型，通过泛型，可以编写能够适用于多种类型的函数、类和接口，而无需在编写代码时指定具体的类型，能够使代码更具通用性和复用性。<br>
+TypeScript 还支持泛型对象类型，通过泛型，可以编写能够适用于多种类型的函数、类和接口，而无需在编写代码时指定具体的类型，能够使代码更具通用性和复用性。
+
 常见的使用场景包括泛型接口、泛型类、泛型函数、泛型约束等。
 ::: code-group
 ```typescript [泛型接口]
@@ -360,7 +367,8 @@ const userResponse: Response<{ name: string; age: number }> = {
 ```
 :::
 ::: details 与接口的对比
-类型别名和接口（Interface）在某些情况下是可以互换使用的，但它们也有区别。<br>
+类型别名和接口（Interface）在某些情况下是可以互换使用的，但它们也有区别。
+
 比如，接口可以被扩展，而类型别名通常更能适应复杂类型和联合类型。
 ::: code-group
 ```typescript [接口扩展]
@@ -410,9 +418,13 @@ type Person = {
 ### 什么是 TypeScript 的接口 ? 怎么定义接口 ?
 ::: details 接口（Interface）
 **含义：** 接口（Interface）是 TypeScript 中用于定义对象结构的工具。
+
 它允许描述对象的形状，比如对象有哪些属性以及属性的类型。
+
 这有助于在代码中提高类型检查的精确度，让代码更为严谨。
-简单来说，接口就是一种声明，但不会在编译后生成任何代码。<br>
+
+简单来说，接口就是一种声明，但不会在编译后生成任何代码。
+
 **定义接口：** 使用 `interface` 关键字来声明接口，然后在大括号 `{}` 内描述属性和类型。
 ```typescript
 interface Person {
@@ -1464,8 +1476,8 @@ const stringRecord: StringRecord = {
 ### 什么是 TypeScript 的模板字面量类型 ?
 ::: details 通过字符串模板字面量创建新的字符串类型
 TypeScript 的模板字面量类型（Template Literal Types）是一种类型操作，它允许我们通过字符串模板字面量创建新的字符串类型。这是从 TypeScript 4.1 开始引入的特性，允许我们通过组合现有的字符串字面量类型来形成新的、更复杂的字符串类型。
-<br>
-<br>
+
+
 你可以把模板字面量类型看作是 JavaScript 中字符串模板字面量（Template Literals）的类型版本。它能够动态地生成新的类型，基于现有的字符串类型进行匹配和替换。
 
 ```typescript

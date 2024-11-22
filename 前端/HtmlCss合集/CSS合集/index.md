@@ -1,3 +1,9 @@
+---
+title: CSS合集
+description: 深入学习 CSS，提炼 CSS 知识点。
+keywords: [css, css3, css 选择器, css 优先级, css 继承, css 盒模型, css 响应式设计, css 动画, css 媒体查询, css 伪类与伪元素, css 性能优化, css 兼容性]
+---
+
 ## CSS 合集
 ::: tip 主要考察点
 选择器的优先级、盒模型、Flexbox 与 Grid 布局、响应式设计、CSS3 动画效果、媒体查询、伪类与伪元素、CSS 性能优化以及跨浏览器兼容性问题。
@@ -758,8 +764,10 @@ content="default-src 'self'; frame-src 'self' https://trusted-origin.com;">
 ### 什么是物理像素，逻辑像素和像素密度 ? 为什么在移动端开发时需要用到 @3x, @2x 这种图片 ? <Badge type="warning" text="响应式" />
 - 物理像素（Physical Pixel）是设备屏幕上实际存在的最小显示单元。
 - 逻辑像素（Logical Pixel）则是与编程和设计中使用的抽象单位，它与设备独立像素（Device Independent Pixel, DIP）对应。
-- 像素密度（Pixel Density）是每英寸拥有的物理像素数，通常用PPI（Pixels Per Inch）表示。<br><br>
+- 像素密度（Pixel Density）是每英寸拥有的物理像素数，通常用PPI（Pixels Per Inch）表示。
+
 在移动端开发中使用 @3x, @2x 这种图片，是为了适应不同设备的屏幕分辨率和像素密度，确保在高像素密度的设备上，图片显示依然清晰而不会模糊。
+
 @2x 和 @3x 是对像素密度为2倍和3倍的设备提供的高分辨率图片资源。
 ::: details 补充
 - **物理像素（Physical Pixel）**：这是硬件层面上屏幕实际的物理点。现代设备通常拥有非常高的物理像素密度，比如 iPhones，尤其是带 Retina 显示屏的设备。
@@ -1343,4 +1351,98 @@ img {
 
 - **实际布局问题**：
 理解并正确应用 `z-index` 和层叠上下文是前端开发中解决元素重叠问题的关键。调试网页时，可以通过浏览器自带的开发者工具（如Chrome的开发者工具）观察和修改元素的 `z-index`，快速定位和解决布局问题。
+:::
+
+### 说说网页元素的层叠顺序
+网页元素的层叠顺序主要由 CSS 中的 `z-index` 属性决定。`z-index` 的值越大，元素在堆叠顺序中就越靠前。
+
+需要注意的是，`z-index` 只有在元素有定位属性（`position` 为 `relative`、`absolute`、`fixed` 或 `sticky`）时才会生效。如果元素没有指定 `z-index` 或者 `z-index` 值相同，则它们的层叠顺序取决于它们在 DOM 树中的顺序，后面的元素会覆盖前面的元素。
+
+::: details 补充
+**默认层叠顺序**：
+在没有指定 `z-index` 的情况下，浏览器会按照元素在DOM树中出现的顺序进行堆叠，DOM树中靠后的元素层级更高。
+
+**层叠上下文**：
+`z-index` 属性的工作是相对当前层叠上下文来说的。新层叠上下文可以通过某些特定属性创建，比如：
+
+- `position` 为 `absolute`、`relative`、`fixed` 并且 `z-index` 不为 `auto`。
+- `transform` 非 `none` 或 `filter` 非 `none`。
+- `opacity` 小于 1。
+
+**全局与局部 `z-index`**：
+每个独立的层叠上下文内部元素的 `z-index` 值只在该上下文内部比较，换句话说，子元素的 `z-index` 无法超越父层叠上下文的 `z-index`。
+
+**层叠上下文的创建规则**：
+层叠上下文不仅由于 `z-index` 创建，许多 CSS 属性也会创建层叠上下文，例如：
+
+使用 `transform`、`opacity`、`filter`、`perspective`、`clip-path`等样式。
+
+**CSS优先级和继承**：
+在实际项目中，还需要考虑不同选择器的优先级与继承关系。更高优先级的样式会覆盖更低优先级的样式，不过 `z-index` 值的叠加与选择器的优先级无关。
+
+**实际布局问题**：
+理解并正确应用 `z-index` 和层叠上下文是前端开发中解决元素重叠问题的关键。调试网页时，可以通过浏览器自带的开发者工具（如Chrome的开发者工具）观察和修改元素的 `z-index`，快速定位和解决布局问题。
+:::
+
+### CSS 的 position 有哪些属性值，区别是什么 ?
+CSS 的 position 属性有五种主要的属性值：`static`、`relative`、`absolute`、`fixed` 和 `sticky`。每个属性值的作用和行为如下：
+
+- `static`：这是默认值。元素按照正常的文档流进行排列，不会受到 `top`, `bottom`, `left`, `right` 属性的影响。
+- `relative`：元素相对其正常位置进行定位。你依然可以使用 `top`, `bottom`, `left`, `right` 属性来调整元素位置，但元素仍然占据原本在文档流中的空间。
+- `absolute`：元素被移出普通文档流，相对最近的已定位（`relative`, `absolute`, `fixed`, `sticky`）的祖先元素进行定位。如果没有找到这样的祖先元素，就会相对于初始包含块（通常为窗口）进行定位。
+- `fixed`：元素相对于视口（浏览器窗口）进行定位。即使页面滚动，元素也会固定在相应位置。
+- `sticky`：元素在跨越特定阈值之前表现为 `relative`，之后表现为 `fixed`。即元素会根据用户滚动行为在 `relative` 和 `fixed` 定位间切换。
+::: details 应用场景及注意点
+- `static`：
+  - 默认定位方式，适用于不需要特别排列的元素。
+  - 不适用 `top`, `bottom`, `left`, `right` 属性，因此最适合用于常规文本和段落排列。
+- `relative`：
+  常用于创建一个局部定位上下文，以便其子元素（特别是使用 `position: absolute` 的子元素）相对该元素定位。
+  无论你如何调整元素位置，它在文档流中的空间仍然被保留。
+- `absolute`：
+  常用于弹出菜单、浮动框等，它们不影响其他元素的布局。
+  所有使用 `absolute` 的元素会脱离文档流，因此布局会忽略它们的存在。
+- `fixed`：
+  常用于头部导航栏和悬浮按钮，这些元素即使在页面滚动时也能保持在特定位置。
+  需要注意对移动设备的适配，避免在小屏幕设备上遮挡内容。
+- `sticky`：
+  一种十分实用的混合定位方式，用于创建粘性导航栏或目录栏等，会根据用户滚动来在 `relative` 和 `fixed` 状态间切换。
+  `sticky` 的效果可能在一些较老的浏览器中不完全支持，因此需要做好回退方案
+:::
+
+### CSS 中 display、float、position 的关系是什么 ?
+在前端开发中，`display`、`float` 和 `position` 是 CSS 的三个核心属性，它们各自对元素的布局和显示方式产生影响，但它们的侧重点和作用有所不同。
+
+**`display`：控制元素的基础布局**
+  - 控制元素的基本显示方式。
+  - 主要分为块级元素（`block`）、行内元素（`inline`）、行内块元素（`inline-block`）等。
+  - 决定元素如何参与文档流，是否独占一行，以及列子元素的排列方式。
+
+**`float`：用于浮动布局**
+  - 使元素向左或向右浮动，当元素浮动时，它会脱离文档流，但仍会影响周围元素的位置。
+  - 通常用于文字环绕的布局中，同时也会影响父容器的高度计算。
+
+**`position`：精细地控制元素定位和层叠顺序**
+  - 决定元素的定位方式。
+  - 常见值有：`static`（静态）、`relative`（相对定位）、`absolute`（绝对定位）、`fixed`（固定定位）和 `sticky`（粘性定位）。
+  - 通过 `top`、`right`、`bottom`、`left` 等属性来设置元素相对于其包含块的位置。
+
+::: details 组合应用及注意
+- **display 和 float**：
+  - `float` 会改变元素的 `display` 值。当一个元素被浮动后，它会自动变成块级元素，无论原本是行内还是行内块元素。
+  - 浮动元素会影响周围的文档流，但内部的子元素则不会受到浮动影响。
+- **display 和 position**：
+  - 静态定位（`position: static`）是默认值，不影响 `display` 属性，元素仍参与正常的文档流。
+  - 相对定位（`position: relative`）会使元素相对于其正常位置移动，但仍保留其在文档流中的位置。
+  - 绝对定位（`position: absolute`）会使元素完全脱离文档流，这时 `display` 的行为意义不大，因为绝对定位元素会覆盖其它元素。
+  - 固定定位（`position: fixed`）与绝对定位相似，不过是相对于视窗定位。
+  - 粘性定位（`position: sticky`）结合了相对定位和固定定位的特点，在滚动时能“粘”在某个位置。
+- **float 和 position**：
+  - 一般不会同时使用 `float` 和 `positioning`，因为 `float` 本身会使元素脱离文档流并浮动，而定位属性也会对元素进行重新定位。
+  - 在特殊布局需求下，可以结合使用使浮动元素有更复杂的表现。
+:::
+
+### 说说 CSS 中 position: absolute 与 fixed 的共同点和区别 ?
+::: details 相同点
+CSS 中 `position: absolute` 和 `position: fixed` 都是用来定位元素的一种方式。二者的共同点是它们都会使元素脱离文档流，从而不占据原有位置并允许你通过其他属性（例如 `top`、`right`、`bottom`、`left`）来进行精确定位。
 :::

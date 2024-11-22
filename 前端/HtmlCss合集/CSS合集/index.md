@@ -1446,3 +1446,94 @@ CSS 的 position 属性有五种主要的属性值：`static`、`relative`、`ab
 ::: details 相同点
 CSS 中 `position: absolute` 和 `position: fixed` 都是用来定位元素的一种方式。二者的共同点是它们都会使元素脱离文档流，从而不占据原有位置并允许你通过其他属性（例如 `top`、`right`、`bottom`、`left`）来进行精确定位。
 :::
+::: details 不同点
+- 定位参考点不同：
+  - `position: absolute`：参考点是离它最近的有定位设置（即非 static）的父级元素。如果没有找到这样的父级元素，则以整个文档（即 `<html>` 元素）为参考点。
+  - `position: fixed`：始终以浏览器窗口（viewport）为参考点，无论滚动页面还是其它情况。
+- 滚动行为不同：
+  - `position: absolute`：元素随着页面内容滚动，而保持在相对位置不变。
+  - `position: fixed`：元素固定在浏览器窗口中的位置，页面滚动时也不会改变。
+:::
+::: details 应用场景
+**`position: absolute` 的应用场景**
+
+子元素相对于其包含块进行精确定位。
+
+例如，制作一个悬浮在容器内的按钮，可以使用：`absolute` 定位，从而确保按钮在容器内的某个特定位置固定。
+```html
+<div style="position: relative; width: 200px; height: 200px; background-color: lightgray;">
+  <button style="position: absolute; top: 10px; right: 10px;">Click Me</button>
+</div>
+```
+上面的代码中，按钮会固定在相对于其父容器（一个 div）的右上角，而不是相对于整个文档。
+
+**`position: fixed` 的应用场景**
+
+创建固定在浏览器窗口中的导航栏或浮动广告。
+
+例如，实现一个总是显示在屏幕下方的提示框。
+```html
+<div style="position: fixed; bottom: 0; width: 100%; background-color: yellow;">
+  This is a fixed footer
+</div>
+```
+
+即使你滚动页面，这个固定的页脚也会始终显示在视口底部。
+
+除了上面的两种值，CSS 定位还有下面两种值：
+
+- `position: relative`：相对于元素自身的初始位置进行偏移，仍然占据文档流中的原始位置。
+- `position: static`：这是元素的默认定位方式，不进行特别定位，正常出现在文档流中。
+:::
+
+### 说说你对 sticky 定位的理解 ?
+::: details 含义
+Sticky 定位是 CSS 中的一种定位方式，它通过混合静态和固定定位来实现一个元素在滚动时特定位置的粘滞效果。
+
+> 基本语法与使用
+> 要使用 sticky 定位，需要将元素的 `position` 属性设置为 `sticky`，同时指定一个或多个用于计算粘滞位置的方向属性（如 `top`、`right`、`bottom`、`left`）。
+```css
+.sticky-element {
+  position: sticky;
+  top: 10px; /* 当用户滚动到元素距离视口顶端 10px 的位置时，元素将变为固定定位 */
+}
+```
+:::
+::: details 作用
+使用 `position: sticky;` 属性的元素会在达到某个滚动位置时“粘”在窗口视图或某个容器上，而在其他时候它又像相对定位一样处于正常文档流中。类似 `relative` 和 `fixed` 的集合属性。
+:::
+::: details 工作原理
+元素在没有达到指定的方向位置时，它表现为相对定位（`position: relative`）；而一旦达到其滚动位置时，它便切换为固定定位（`position: fixed`），但只固定在指定的相对位置。
+:::
+::: details 使用场景
+Sticky 定位常用于设计一些需求，比如导航栏在滚动到顶部后固定，或是在长列表中实现段落标题的导航。它可以让某些页面内容在用户滚动过程中始终保持可见，不影响整体布局。
+:::
+
+::: details 补充
+**浏览器支持**
+
+现代浏览器基本都支持 sticky 定位，但仍然建议进行兼容性测试。可以使用 `@supports` 来进行支持性检测，以提供一些备用样式。
+```css
+@supports (position: sticky) {
+  .sticky-element {
+    position: sticky;
+    top: 10px;
+  }
+}
+```
+
+**注意事项**
+
+父元素不能有 `overflow: hidden;`、`overflow: auto;` 或 `overflow: scroll;`，否则 `sticky` 定位将失效。
+
+Sticky 元素的 `top`、`right`、`bottom`、`left` 值不能全部为 `auto`，否则会无效。
+
+Sticky 定位的父级元素并不会影响 `sticky` 元素的宽高，即使是超过了父级元素的滚动区域。
+
+**与其他定位的区别**
+
+与 `absolute` 和 `fixed` 定位不同，`sticky` 定位只影响到元素在视口中的位置，而不会完全脱离文档流。
+
+相比 `relative` 定位，`sticky` 定位带来了更加灵活的用户体验，可以在滚动过程中保持元素的位置。
+
+:::

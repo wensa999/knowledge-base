@@ -761,24 +761,6 @@ content="default-src 'self'; frame-src 'self' https://trusted-origin.com;">
 ```
 :::
 
-### 什么是物理像素，逻辑像素和像素密度 ? 为什么在移动端开发时需要用到 @3x, @2x 这种图片 ? <Badge type="warning" text="响应式" />
-- 物理像素（Physical Pixel）是设备屏幕上实际存在的最小显示单元。
-- 逻辑像素（Logical Pixel）则是与编程和设计中使用的抽象单位，它与设备独立像素（Device Independent Pixel, DIP）对应。
-- 像素密度（Pixel Density）是每英寸拥有的物理像素数，通常用PPI（Pixels Per Inch）表示。
-
-在移动端开发中使用 @3x, @2x 这种图片，是为了适应不同设备的屏幕分辨率和像素密度，确保在高像素密度的设备上，图片显示依然清晰而不会模糊。
-
-@2x 和 @3x 是对像素密度为2倍和3倍的设备提供的高分辨率图片资源。
-::: details 补充
-- **物理像素（Physical Pixel）**：这是硬件层面上屏幕实际的物理点。现代设备通常拥有非常高的物理像素密度，比如 iPhones，尤其是带 Retina 显示屏的设备。
-- **逻辑像素（Logical Pixel）**：也叫设备独立像素（Device Independent Pixel，DIP），这是开发和设计时使用的抽象单位，它与物理像素的比例由设备设置决定。例如，iPhone上的逻辑像素与物理像素比例可能是1:2或1:3。
-- **像素密度（Pixel Density）**：即每英寸内的像素数量，通常用PPI表示。像素密度越高，显示效果越细腻。
-- **@2x 和 @3x 图片**：在不同像素密度的设备上，如果使用相同大小的图片，低像素密度的设备上图片会显示清晰，但在高像素密度设备上图片会显得模糊。通过使用 @2x 和 @3x，这些设备可以加载分辨率更高的图片以保持清晰度。例如，@2x 图片的分辨率是标准分辨率的两倍，每个逻辑像素对应2x2个物理像素。
-- **响应式图片**：为不同设备准备合适的图片资源不仅仅是为了清晰度，还有助于优化性能。提供多套图片资源并根据设备的像素密度加载相应的图片，避免了高像素密度设备加载低分辨率图片带来的模糊，同时也避免了低像素密度设备加载高分辨率图片带来的浪费。
-- **CSS 中的实践**：在使用CSS设计时，可以通过媒体查询（media queries）和像素密度特性来为不同设备提供合适的图片资源。例如，可以使用 `background-image` 属性的 `image-set()` 函数来加载不同分辨率的背景图。
-- **影响显示的其他因素**：除了像素密度，设备的色彩深度、显示技术（比如LCD、OLED）等也是影响显示效果和用户体验的重要因素。在设计和开发时需要综合考虑这些方面。
-:::
-
 ### 说说你对 line-height 的理解及其赋值方式 
 ::: details 含义
 `line-height` 是 CSS 中一个很重要的属性，它主要用于控制行高，也就是多行文本之间的垂直间距。这个属性对文本的可读性和布局有很大影响。
@@ -820,51 +802,6 @@ content="default-src 'self'; frame-src 'self' https://trusted-origin.com;">
 使用 `line-height` 还需要注意的一个问题是行高塌陷。比如，有时候我们设置了一个父元素的 `line-height`，但由于子元素设置了较大的行高，会导致整体的行高被撑开，这在设计布局时需要特别注意和调整。
 :::
 
-### CSS 预处理器 / 后处理器是什么 ? 为什么要使用它们 ? <Badge type="warning" text="前端工程化" />
-> 含义
-
-CSS 预处理器和后处理器是用于提升 CSS 编写和管理效率的工具。
-
-> 作用
-
-CSS 预处理器如 Sass、Less 可提供变量、嵌套、混合等高级功能来编写更具结构性和模块化的 CSS 代码。
-
-CSS 后处理器如 PostCSS 则侧重于通过插件机制自动优化和增强CSS，例如自动添加浏览器前缀等。
-
-这些工具的使用可以使CSS代码更简洁、易维护，同时提升开发效率和项目的可扩展性。
-#### 补充
-::: details CSS 预处理器的功能和优势
-- **变量**：允许你定义变量，以便在整个样式表中复用同一组值，如颜色、字体大小等，从而减少重复定义并提高代码的可维护性。
-- **嵌套**：支持嵌套规则，使代码更加直观，类似于 HTML 结构，从而增加代码的可读性。
-- **混合**：通过混合（`mixin`）功能，允许你定义可复用的代码片段，并且可以带有参数，进一步减少重复代码。
-- **文件拆分**：允许将 CSS 代码拆分成多个文件，便于模块化开发和团队协作。
-:::
-::: details 常见的 CSS 预处理器
-Sass (Syntactically Awesome Style Sheets):
-- 拥有强大的变量、混合、继承等功能；
-- 可以用 .scss 和 .sass 两种不同的语法书写；
-- 广泛支持，社区资源丰富。
-
-Less (Leaner Style Sheets):
-- 语法简洁，学习成本低；
-- 支持 JavaScript 风格的操作，可以动态计算值；
-- 与现有 CSS 完全兼容。
-:::
-::: details CSS 后处理器的功能和优势
-- 自动添加浏览器前缀：通过插件如 Autoprefixer，能自动根据目标浏览器的兼容性需求添加必要的前缀。
-- 优化和压缩：可利用插件进行 CSS 代码的优化和压缩，减少文件大小，提高加载速度。
-- 转译现代 CSS 特性：通过插件，如 cssnext，可以使用未来的 CSS 特性，让代码更具前瞻性。
-:::
-::: details 常见的 CSS 后处理器
-PostCSS：
-
-- 灵活的插件机制，可以根据需求按需添加插件；
-- 插件生态丰富，如 Autoprefixer、cssnano（用于压缩）、postcss-preset-env（未来CSS特性转译）等；
-- 与多种构建工具集成方便，如 Webpack、Gulp。
-:::
-::: details 实践中的应用
-在现代前端开发中，我们通常会结合使用这两类工具。比如，先通过 Sass 预处理器进行编写，实现模块化和复用，随后利用 PostCSS 后处理器进行自动化优化和兼容性处理。
-:::
 
 ### ::before 和 :after 的双冒号和单冒号有什么区别 ? <Badge type="warning" text="伪类" />
 `::before` 和 `:after` 是 CSS 的伪元素，用于在元素的内容之前或之后插入额外的内容。
@@ -937,123 +874,6 @@ Sass 和 Less 是两种动态样式表语言（也被称为CSS预处理器），
 **社区支持**：Sass 的社区贡献较活跃，尤其在一些新特性和组件库的支持上（例如 Bootstrap 选择了 Sass）。
 
 **功能特性**：虽然两者具备众多相似的特性，但Sass在某些高级功能（如函数和高级选择器的支持）上表现更加突出。
-:::
-
-### 说说你对媒体查询的理解 ? <Badge type="warning" text="响应式" />
-媒体查询（Media Query）是 CSS3 中提供的一种功能强大的机制，用于针对不同的设备类型或设备特性应用不同的样式。
-
-通过媒体查询，我们可以根据设备的宽度、高度、分辨率、方向等条件，加载不同的 CSS 样式表，从而实现响应式设计。
-
-响应式设计指的是一个网站能根据用户所使用设备的不同，实现自动调整布局和样式，以提供最佳的用户体验。
-#### 补充
-::: details 使用方法
-媒体查询的语法相对简单，常见用法有内联样式、`link`标签、和`import`语句。
-::: code-group
-```css [直接在CSS文件中使用]
-@media (min-width: 600px) {
-  body {
-    background-color: lightblue;
-  }
-}
-```
-```html [通过link标签]
-<link rel="stylesheet" media="screen and (max-width: 600px)" href="style.css">
-```
-```js [使用import语句]
-@import url("style.css") screen and (max-width: 600px);
-```
-:::
-::: details 媒体特性
-除了屏幕宽度和高度，媒体查询还支持多种其他特性。
-- `aspect-ratio`: 元素的宽高比
-- `resolution`: 设备的分辨率
-- `orientation`: 设备的方向（横向或纵向）
-- `color`: 设备是否支持颜色，以及颜色深度
-:::
-::: details 逻辑操作符
-媒体查询支持逻辑操作符比如 `and`, `not`, 和 `only`，用于组合和否定条件
-```css
-@media screen and (min-width: 600px) and (max-width: 800px) {
-  body {
-    background-color: yellow;
-  }
-}
-```
-:::
-::: details 移动优先设计
-在响应式设计中，“移动优先”是一种推荐的实践方式。即先设计移动端的样式，再通过媒体查询针对更大屏幕进行增强。
-```css
-/* 默认样式：移动端优先 */
-body {
-  font-size: 14px;
-}
-
-/* 针对大屏幕的增强 */
-@media (min-width: 768px) {
-  body {
-    font-size: 16px;
-  }
-}
-```
-:::
-::: details 适配不同设备
-通过媒体查询，我们可以轻松适配各种设备，包括手机、平板、桌面电脑等。
-```css
-/* 手机设备 */
-@media (max-width: 480px) {
-  body {
-    background-color: pink;
-  }
-}
-
-/* 平板设备 */
-@media (min-width: 481px) and (max-width: 1024px) {
-  body {
-    background-color: lightgreen;
-  }
-}
-
-/* 桌面电脑 */
-@media (min-width: 1025px) {
-  body {
-    background-color: lightblue;
-  }
-}
-```
-:::
-
-### 说说你对 CSS 工程化的理解 ? <Badge type="warning" text="工程化" />
-CSS 工程化，顾名思义就是将 CSS 开发过程中的相关问题，从工程角度去解决，使得 CSS 开发更符合工程化的标准、更高效。核心目的就是**提高开发效率、维护性和可扩展性**。在实际使用中，通常会用到以下几个技术和方法：
-
-**模块化**：将 CSS 按照模块拆分，比如使用 BEM（Block Element Modifier）命名法，或采用 Sass、LESS 等预处理器来实现模块化开发。
-
-**自动化工具**：使用工具如 Webpack、Gulp 进行资源打包、自动化构建，减少人为错误，提升工作效率。
-
-**规范化**：制定和遵守 CSS 编码规范，保持代码风格一致，便于团队协作和代码审查。
-
-**预处理器和后处理器**：预处理器（如 Sass、LESS）可以让 CSS 具备编程语言的一些特性，而后处理器（如 PostCSS）可以对生成的 CSS 进行优化和处理。
-
-**组件化**：通过 CSS-in-JS 或者 CSS Modules 等技术手段，将样式与组件的逻辑更紧密地结合，便于维护和复用。
-::: details 补充
-**1、CSS Modules 和 Scoped CSS**：
-- CSS Modules：通过模块化的方式，让每个 JavaScript 文件都有独立的 CSS，避免了全局命名冲突。
-- Scoped CSS：如 Vue 和 Svelte 等框架，允许在组件内部写样式并让样式只作用于当前组件。
-
-**2、PostCSS 和 Autoprefixer**：
-- PostCSS 是一个强大的工具，可以使用各种各样的插件实现不同的功能，例如自动添加浏览器前缀、压缩 CSS 代码等。
-- Autoprefixer：可以根据目标浏览器的不同，自动为 CSS 属性添加前缀，保持兼容性。
-
-**3、CSS-in-JS**：
-这种方法将 CSS 样式写在 JavaScript 里，通过 JavaScript 动态生成样式。常见的库有 Styled-components、Emotion 等。它们提供了更强的动态和条件样式能力。
-
-**4、静态分析和代码检查**：
-使用工具如 Stylelint 来进行静态分析和代码质量检查，这些工具可以捕获潜在问题并确保代码风格的一致性。
-
-**5、构建和优化**：
-使用 Webpack、Gulp 等工具进行构建和打包。通过 Tree Shaking、代码压缩等手段，减少 CSS 文件的体积，提高加载速度。
-
-**6、探索新标准**：
-当前已有一些 CSS 新标准和提案，如 CSS Variables、Grid Layout 等，这些新特性可以使 CSS 写法更加灵活和强大。
 :::
 
 ### z-index 属性在什么情况下会失效 ?
@@ -1230,96 +1050,6 @@ button {
 }
 ```
 这能确保按钮的字体和内边距会随着父元素的字体大小变化进行调整。
-:::
-
-### 如何根据设计稿进行移动端适配 ? <Badge type="warning" text="响应式" />
-根据设计稿进行移动端适配的关键在于灵活运用CSS和媒体查询来响应不同的屏幕尺寸及设备类型。
-
-- **使用流式布局**：避免使用固定宽度，采用百分比来定义元素的宽度。
-- **媒体查询**：通过 CSS 的 media query 根据不同的屏幕宽度和设备类型调整样式。
-- **视口单位**：利用 `vw`、`vh` 等视口单位定义尺寸，以适应不同设备。
-- **弹性单位**：使用 `rem` 或 `em` 来定义元素的尺寸，确保字体等比例缩放。
-- **图片适配**：使用灵活的百分比宽度或者 `srcset` 属性，使图片能在各尺寸设备上正常显示。
-- **测试与调试**：在实际设备上或模拟器中进行测试，确保在各种环境下都能正常显示。
-
-::: details 补充
-- **CSS框架**
-利用 CSS框架 如 Bootstrap、Foundation，可以快速实现响应式设计，这些框架内置了很多用于移动端适配的工具和样式。
-- **视口 `meta` 标签**
-添加视口meta标签来控制布局和缩放行为。
-```html
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-```
-- **Flexbox和Grid布局**
-现代CSS布局方式如Flexbox和CSS Grid在处理响应式设计时非常有用，可以大大简化布局代码。例如，使用Flexbox可以轻松实现元素的自适应排列。
-- **响应式图片**
-使用`<picture>`元素和`srcset`属性来加载不同分辨率的图片，从而提高加载效率和视觉效果。
-```html
-<picture>
-  <source srcset="small.jpg" media="(max-width: 600px)">
-  <source srcset="large.jpg" media="(min-width: 601px)">
-  <img src="default.jpg" alt="Example Image">
-</picture>
-```
-- **JavaScript响应式设计**
-有时通过 CSS 实现可能不够，我们可以利用JavaScript来辅助进行更复杂的响应式调整。
-```js
-window.addEventListener('resize', function() {
-  if (window.innerWidth < 600) {
-    document.body.style.backgroundColor = 'lightblue';
-  } else {
-    document.body.style.backgroundColor = 'white';
-  }
-});
-```
-- **使用高倍图像**
-考虑到高DPI屏幕（如视网膜屏），使用更高分辨率的图像来确保在这些设备上的显示质量。
-:::
-
-### 说说响应式设计的概念及基本原理 ? <Badge type="warning" text="响应式" />
-::: details 含义及作用
-响应式设计（Responsive Design）是一种网页设计方法，它使网页能够在各种设备和窗口或屏幕尺寸上良好地显示和操作。
-
-核心目标是提供良好的用户体验，不论用户使用的是PC、平板还是手机。
-:::
-::: details 基本原理
-响应式设计的基本原理是通过使用灵活的网格布局、可调整的图像和媒体查询，根据设备的特征自动调整网页的布局。这里主要有几个关键点：
-
-- 灵活的网格布局：使用百分比而不是固定的像素来定义页面元素的宽度。
-- 可调整的图像：根据设备窗口大小动态调整图像尺寸，避免溢出或失真。
-- 媒体查询：CSS3提供的功能，根据不同的屏幕尺寸和设备类型应用不同的样式规则以适应不同的显示环境。
-:::
-::: details 补充
-**视口（Viewport）设置**：
-在响应式设计里，HTML的`<meta>`标签通常用于设置视口，使得页面宽度和缩放符合设备。
-```html
-<meta name="viewport" content="width=device-width, initial-scale=1">
-```
-**流动布局（Fluid Layouts）**：
-使用百分比、视口宽度（`vw`）或视口高度（`vh`）等相对单位，而不是固定宽度。
-```css
-.container {
-  width: 80%;
-}
-```
-**媒体查询（Media Queries）**：
-通过CSS的媒体查询，可以分别为不同的设备或屏幕尺寸定义不同的样式。
-```css
-@media (max-width: 600px) {
-  .container {
-    width: 100%; /* 当屏幕宽度小于600px时，.container的宽度将会被设置为100%。 */
-  }
-}
-```
-**弹性图片与视频**：
-为了保证图片和视频的大小能够自适应，通常会设置最大宽度为100%，这样它们就不会溢出容器。
-```css
-img {
-  max-width: 100%;
-  height: auto;
-}
-```
-**设计模式**： 在实际设计中，我们常用“移动优先”设计，即首先设计适应小屏幕的页面，然后逐步适应大屏幕。这种方法有助于确保关键功能在所有设备上都能良好地呈现。还可以搭配 Flexbox 或 CSS Grid 等现代布局工具，以更灵活和高效地实现响应式设计。
 :::
 
 ### 说说网页元素的层叠顺序 ?
@@ -1536,4 +1266,532 @@ Sticky 定位的父级元素并不会影响 `sticky` 元素的宽高，即使是
 
 相比 `relative` 定位，`sticky` 定位带来了更加灵活的用户体验，可以在滚动过程中保持元素的位置。
 
+:::
+
+### 如何给网页设置小于 12px 的字体 ?
+在常规的 CSS 中，直接设置小于 `12px` 的字体在一些浏览器（特别是 Chrome）中是无效的，因为它们有最小字体限制。
+::: details 使用 CSS 的 transform 属性
+我们可以通过 `transform: scale()` 属性来缩放元素，从而实现小于 `12px` 的视觉效果。
+
+具体的实现方式是先将字体设置为 `12px`，然后使用 `transform: scale()` 来缩小。
+```css
+.small-font {
+  font-size: 12px;
+  transform: scale(0.75);
+  transform-origin: left top;
+}
+```
+:::
+::: details 使用相对于字体大小的单位
+使用相对于字体大小的单位（例如 `em` 或 `rem`），可以在父元素中设置一个基础字体大小，然后在子元素中使用相对于基础字体大小的比例。
+```html
+<div style="font-size: 8px;">
+  <p style="font-size: 1em;">这是一个小于 12px 的字体。</p>
+</div>
+```
+:::
+::: details 通过图片替代文字
+如果只是为了展示一些小文字，可以将文字转换为图片，然后在网页中使用 `<img>` 标签展示图片。
+
+虽然这稍微有点不灵活，但在一些特殊场景下也是一个可行的办法。
+```html
+<img src="small-text.png" alt="小于 12px 的文字">
+```
+:::
+::: details 补充
+**浏览器设置**：
+
+不同的浏览器对于最小字体限制的处理方式不同。
+
+像 Chrome 一般默认不允许小于 12px 的字体，但可以通过浏览器的设置进行调整。
+
+例如，可以在 Chrome 的 chrome://settings/ 里手动修改最小字体大小的设置。
+
+**视网膜屏幕的影响**：
+
+在视网膜屏幕上，高分辨率使得小字体更容易被识别。因此，在这些设备上，小于 `12px` 的字体可能相比普通屏幕更清晰。
+
+**用户体验**：
+
+虽然小于 `12px` 的字体有其应用场景，但应谨慎使用。
+
+如果字体过小，可能会给用户带来视觉负担，影响阅读体验。
+
+最好结合具体场景和用户需求慎重选择字体大小。
+
+**可访问性问题**：
+
+过小的字体可能会影响网页的可访问性。
+
+为了确保网页对所有用户都是友好的，建议遵循 WCAG（Web Content Accessibility Guidelines）中的相关指南，保证文本的可读性。
+
+通常至少 `12px-14px` 的字体大小是推荐标准。
+:::
+
+### CSS 中是否存在父选择器 ? 其背后的原因是什么 ?
+CSS 中是没有直接的父选择器的。也就是说，在纯 CSS 中，你无法从子元素选择父元素。
+
+::: details 原因
+其实，CSS 的设计初衷是为了尽量简单、可控，而且要高效地应用样式，CSS 本质上是一个单向的，它采用的是自上而下的选择器模式。我们从多个方面来看看这背后的原因：
+
+**1）性能考虑**：CSS 选择器的解析是自上而下进行的。让选择器从子元素向上寻找父元素会导致复杂度成倍增加，影响性能。解析器需要检查所有可能包含子选择器的父元素，效率极低。
+
+**2）DOM 一致性**：在 HTML 文档中，元素结构通常是从上到下构建的，父元素自然先于子元素被定义。通过自上而下的选择器，可以保持 DOM 构建逻辑的一致性，容易理解和维护。
+
+**3）CSS 处理模型**：CSS 被设计成一种层叠样式表(Cascading Style Sheets)，意味着样式从上级元素逐渐向下级元素扩展。如果允许从子向父的选择，这种模型会变得非常复杂和难以预测。
+
+:::
+::: details 解决方案
+**JavaScript**：通过 JavaScript，我们可以在运行时动态地修改父元素样式。例如，使用 `parentElement` 属性及相应的 DOM 操作。
+```js
+// 将parent class应用于某个特定子元素的父节点
+document.querySelector('.child-class').parentElement.classList.add('parent-class');
+```
+**CSS 变量和自定义属性**：通过 CSS 变量，我们可以让子元素“通知”父元素进行某些样式上的变化，虽然这并不是严格意义上的选择器，但可以在某些场景下实现类似功能。
+
+**预处理器**：像 Sass 或 Less 这样的 CSS 预处理器有一定程度上的父选择支持，不过这只是编译时的伪选择器，最终生成的仍然是自上而下的 CSS 规则。
+```scss
+.child-class {
+  // ...
+  
+  @at-root .parent-class & {
+    // 父选择器的样式
+  }
+}
+```
+:::
+
+### 有哪些默认 display: block 元素和 display: inline 元素 ? 你还知道哪些 display 取值 ?
+**常见的 `display: block` 元素**
+
+`<div>` `<p>` `<h1> 至 <h6>` `<ul>` `<ol>` `<li>` `<header>` `<footer>` `<section>` `<article>`
+
+**常见的 `display: inline` 元素**
+
+`<span>` `<a>` `<strong>` `<em>` `<img>` `<br>` `<code>` `<s>` `<u>` `<b>`
+
+**`display` 的其他常见取值有**
+`block` `inline` `inline-block` `flex` `inline-flex` `grid` `inline-grid` `none` `table` `table-row` `table-cell`
+
+对于 display 属性，它定义了一个元素的显示类型，控制布局的基本构建方式。不同的 display 取值决定了元素布局和排版规则。
+
+::: details 补充
+除了上述常见的取值外，还有一些较少用到但也非常重要的值：
+
+1）`list-item`: 通常用于列表元素，比如 `<li>`，会添加项目符号。
+
+2）`table-header-group`: 表示表头的一组。
+
+3）`table-footer-group`: 表示表尾的一组。
+
+4）`table-caption`: 常用于 `<caption>` 元素，显示表格标题。
+
+5）`run-in`: 一种少见的显示模式，可以使元素根据上下文的不同表现得像块级元素或行内元素。
+
+6）`contents`: 使元素的子元素直接作为其父元素的子元素显示，自己不会渲染任何外壳。
+
+7）`inline-table`: 类似 table 但行为上像 inline，即在行内显示的表格。
+
+了解这些 display 值可以帮助我们更灵活地进行页面布局。此外，现代布局方法如 Flexbox 和 CSS Grid 也极大地提升了布局的灵活性和简便性：
+
+1）`display: flex` 和 `display: inline-flex`: 通过弹性盒模型来布局，允许复杂的对齐和排列规则。
+
+2）`display: grid` 和 `display: inline-grid`: 使用网格布局模型来进行二维的布局，提供了强大的行列控制能力。
+:::
+
+### line-height: 100% 和 line-height: 1 有什么区别 ?
+`line-height` 属性在 CSS 中用于设置行间距。`line-height: 100%` 和 `line-height: 1` 这两个值虽然看起来类似，但它们的行为和计算方式是不同的。
+::: details line-height: 100%
+**百分比表示**：
+
+当使用 `line-height: 100%` 时，行间距是相对于元素的字体大小的百分比计算的。100% 表示行高等于字体大小，因此不会产生额外的行间距。
+
+**相对单位**：
+
+百分比单位相对字体大小，提供了动态调整行高的能力。当字体大小变化时，`line-height` 会随之变化。
+```css
+p {
+  font-size: 16px;
+  line-height: 100%; /* 行高 = 16px * 100% = 16px */
+}
+```
+:::
+::: details line-height: 1
+**倍数表示**：
+
+当使用 `line-height: 1` 时，行间距是相对于字体大小的倍数计算的。1 表示行高等于字体大小，因此不会产生额外的行间距。
+
+**倍数单位**：
+
+使用倍数单位（如 1）时，行高设置为字体大小的倍数，确保在不同的字体大小下保持相同的比例。
+
+```css
+div {
+  font-size: 16px;
+  line-height: 1; /* 行高 = 16px * 1 = 16px */
+}
+```
+:::
+::: details 实际应用中的区别
+**动态调整**：
+
+在实际应用中，`line-height: 100%` 和 `line-height: 1` 在字体大小调整时的表现是一致的。
+
+它们都表示行高等于字体大小，因此效果上没有差别。
+
+**可读性**：
+
+两者的主要区别在于单位的表示方式，100% 显得更直观易懂，而 1 更符合计算逻辑和 CSS 规范的设计。
+
+```css
+p, div {
+  font-size: 20px;
+}
+
+p {
+  line-height: 100%; /* 行高 = 20px */
+}
+
+div {
+  line-height: 1; /* 行高 = 20px */
+}
+```
+:::
+::: details 补充
+**推荐用法**：
+
+在实际开发中，我个人更倾向于使用无单位的数字形式（如 `line-height: 1.5`），原因是它更具适应性。无论字体大小如何变化，行高都会根据字体大小成比例地变化，保证了排版的一致性。
+
+**CSS 初学者常见误区**：
+
+很多初学者认为 100% 和 1 是等价的，因为在某些情况下它们确实能产生类似的效果。
+
+但一旦你开始调整字体大小或者在响应式布局中使用不同的字体大小，它们的区别就会显现出来。
+
+**实践中如何选择**：
+
+如果你希望行高严格按照某个基准值，不随字体大小变化而变化，那么可以用百分比或其他显式单位（如 px, em）。
+
+如果你希望行高能够随着字体大小自适应变化，那么使用无单位的数字是更好的选择。
+:::
+
+### 如果在伪元素中不写 content 会发生什么 ? <Badge type="warning" text="伪类" />
+在 CSS 中，伪元素是一种特殊的选择器，允许你对特定的部分进行样式化处理。
+
+常见的伪元素有 `::before` 和 `::after`。
+
+伪元素中一个关键的属性是 `content`，它用于设置伪元素的内容。
+
+如果在伪元素中不写 `content` 属性，**伪元素将不会被渲染，因此也就不会显示任何内容或占据任何空间。**
+
+具体地说，如果你在样式中定义了伪元素并应用了一些样式，但未设置 `content` 属性，那么**这些样式将不会生效**。
+
+同样的，伪元素将被认为是不存在的。
+
+::: details 补充
+**content 属性值**：
+
+- 可以是字符串：例如 `content: "Hello"`;
+- 可以是来自 HTML 的属性：例如 `content: attr(data-content)`;
+- 可以是空字符串：例如 `content: ""`;
+- 可以是图像：例如 `content: url(image.png)`;
+
+**适用场景**：
+
+- 在按钮或链接中添加装饰性图标。
+- 用来清除浮动：利用 `::after` 伪元素和 `content: ""` 来实现 clearfix 清除浮动。
+- 实现视觉上的结构标记，例如在某些 UI 设计中对元素添加某些前缀或后缀。
+
+**伪元素和伪类的区别**：
+
+- 伪类（如 `:hover`, `:focus`）描述某种特定状态，例如用户交互。
+- 伪元素（如 `::before`, `::after`）描述某些文档中特殊位置的样式。
+
+**注意事项**：
+
+- `::before` 和 `::after` 在绝大多数现代浏览器中都能很好地工作，但老旧的 IE 版本对其支持较差。
+- 伪元素的内容（由 `content` 属性设置）不会被语音阅读器读取，因此它们不应被用于传递关键信息。
+:::
+
+### flex-shrink 和 flex-grow 的默认值是多少 ? 作用是什么 ?
+::: details flex-shrink
+- **默认值**：`flex-shrink` 默认值是 1，表示当容器空间不足时，子元素可以缩小。
+- **作用**：定义了当父容器的空间不足时，子元素缩小的比例。默认值是 1，意味着所有子元素都会按比例缩小。
+- **使用场景**：适用于页面在不同屏幕宽度之间转换时，确保元素不会溢出容器。例如，一个响应式布局中，文本或图片能自动缩小以适应较小屏幕。
+```css
+.container {
+  display: flex;
+}
+.item {
+  flex-shrink: 2;
+}
+```
+:::
+::: details flex-grow
+- **默认值**：`flex-grow` 默认值是 0，表示当容器空间有多余时，子元素不会放大。
+- **作用**：定义了当父容器拥有多余空间时，子元素放大的比例。默认值是 0，意味着如果有余量，子元素不会放大。
+- **使用场景**：适用于元素需要根据可用空间动态扩展以填满父容器。例如，在一个导航栏中，一些元素（如搜索栏）需要根据导航栏的总宽度来动态调节宽度。
+```css
+.container {
+  display: flex;
+}
+.item {
+  flex-grow: 1;
+}
+```
+:::
+::: details 补充
+**默认值的设定**有助于我们在没有显式声明时，布局可以有一定的响应性。
+
+**flex-basis**属性与这两个属性一起使用，指定元素的初始尺寸。
+
+所有这三个属性（`flex-grow`、`flex-shrink` 和 `flex-basis`）可以结合在一起，通过 flex 缩写来统一设置，如`flex: 1 1 auto;`。
+:::
+
+### 请解读 `font-family: system-ui,-apple-system,BlinkMacSystemFont,segoe ui,Roboto, Helvetica,Arial, sans-serif` 这个字体设置 
+这一串 `font-family` 设置是为了在不同操作系统和设备上提供最佳的字体渲染效果。该字体栈的主要目标是优先使用系统自带的字体，确保文本在各种环境下显示得更加自然和一致。
+
+解释每个字体：
+
+1）`system-ui`：这是一个CSS关键字，用于表示当前操作系统的用户界面的默认字体。
+
+2）`-apple-system`：专用于Apple设备，表示iOS和macOS 系统的默认UI字体，例如San Francisco。
+
+3）`BlinkMacSystemFont`：与Chrome浏览器上的旧架构兼容的字体，专用来显示macOS系统字体。
+
+4）`segoe ui`：Windows系统的默认UI字体。
+
+5）`Roboto`：Android系统的默认字体。
+
+6）`Helvetica` 和 `Arial`：是一些广泛使用的无衬线字体，作为不同操作系统之间的一种通用字体选择。
+
+7）`sans-serif`：最后的保底字体，如果前面指定的字体都不可用，浏览器将选择系统默认的无衬线字体。
+::: details 如何工作以及为何如此设置
+**1）系统UI字体的重要性**
+
+系统自带的UI字体往往针对特定设备进行了优化，确保字体渲染的最优效果，并且用户对系统字体的熟悉感能够提升用户体验。
+
+**2）跨平台兼容性**
+
+每个操作系统有其独特的系统默认字体，这种方式可以在多设备上确保一致的视觉体验，减少不同系统和浏览器之间的字体差异。例如，macOS 使用San Francisco，而Windows 则使用 Segoe UI。
+
+**3）后备字体**
+
+可以看到，字号越往后越是一些通用的无衬线字体。这样设计的好处是，当特定的系统字体不可用时，还能够保证显示效果不会过于突兀。例如，如果前面的一切字体都不可用，浏览器会使用sans-serif作为一种兜底方案。
+
+**4）用户体验**
+
+使用系统UI字体的另一个好处是，它们通常在各个设备上都已经存在，因此不需要额外的网络加载时间，这能显著提升页面加载速度和用户体验。
+
+**5）字体栈的顺序**
+
+字体栈中的顺序是从特定到通用，从专用到通用。这样可以确保首先匹配到最适合当前环境的字体，然后遵循降级机制，确保在任何情况下都有一个合适的字体进行显示。
+:::
+
+### CSS 如何快速选取同组兄弟元素的偶数序号元素 ?
+CSS 中可以使用 `:nth-of-type` 伪类选择器来快速选取**同组兄弟元素的偶数序号元素**。
+
+例如，如果需要选择某一类元素的偶数序号元素，可以使用以下选择器：
+```css
+/* element 可以是任意的 HTML 标签，比如 div, p, li 等。这将选中所有类型为 element 的偶数序号元素。 */
+.element:nth-of-type(even) {
+  /* 样式 */
+}
+```
+::: details 代码示例
+**1）`:nth-of-type` 伪类选择器：**
+`:nth-of-type` 可以选择特定类型的元素，它接收一个参数，可以是整数、关键字或函数：
+
+- `nth-of-type(2)`，选择某类型的第2个元素。
+- `nth-of-type(odd)`，选择某类型的奇数序号元素。
+- `nth-of-type(n)`, `nth-of-type(2n+1)`，`n`可以是表达式，`2n+1`表示索引为1, 3, 5...的元素。
+
+**2）其他相关伪类选择器：**
+
+其他用于选择特定序号元素的伪类选择器：
+
+- `:nth-child`：根据所有同级元素的序号选取元素，不区分类型。例如，`:nth-child(even)` 选择同级所有偶数序号元素。
+- `:nth-last-child` 和 `:nth-last-of-type`：功能和 `:nth-child` 和 `:nth-of-type` 类似，但序号从最后一个元素开始计算。
+- `:first-child` 和 `:last-child`：选取第一个和最后一个同级元素。
+- `:first-of-type` 和 `:last-of-type`：选取指定类型的第一个和最后一个同级元素。
+
+**3）函数参数使用：**
+
+你可以在 `:nth-of-type`、`:nth-child` 等选择器中使用线性函数形式的参数，如 an+b，表示从 b 开始选择每隔 a 个元素。例如：
+
+- `:nth-of-type(2n+1)`：选取序号为1, 3, 5...的元素。
+- `:nth-child(2n)`：选取所有偶数序号元素。
+
+**4）结合其他选择器：**
+
+你可以将 `:nth-of-type` 和其他选择器一起使用，以实现更复杂的选择逻辑。例如，选择偶数序号的某类元素下的特定子元素：
+```css
+.some-class > div:nth-of-type(even) {
+  /* 样式 */
+}
+```
+:::
+
+### CSS display 属性值 block、inline 和 inline-block 的区别 ?
+`block`、`inline` 和 `inline-block` 是 `display` 属性的三种常见值，它们分别决定了元素在页面上的布局和显示方式。它们的主要区别在于元素的布局特性和如何影响文档流。
+
+::: details block
+元素显示为块级元素，占据一整行。
+
+- 每个块级元素都从新的一行开始，并且其后的元素也会另起一行显示。
+- 可以设置宽度 `width` 和高度 `height`。
+- 默认宽度是容器的 `100%`。
+
+```html
+<div style="display: block; background: lightblue;">这是一个块级元素</div>
+<p style="display: block; background: lightgreen;">这是另一个块级元素</p>
+```
+:::
+::: details inline
+元素显示为行内元素，不会在前后产生换行。
+
+- 行内元素不会从新的一行开始，仅占据它本身所需的宽度。
+- 宽度和高度的设置无效，元素的宽高由其内容决定。
+- 内边距和外边距的上下值对布局没有影响，但左右值有效。
+```html
+<span style="display: inline; background: lightblue;">这是一个行内元素</span>
+<a href="#" style="display: inline; background: lightgreen;">这是另一个行内元素</a>
+```
+:::
+::: details inline-block
+元素显示为行内块级元素，不会换行，但可以设置宽高。
+
+- 行内块级元素像行内元素一样排列，不会自动换行。
+- 可以设置宽度 `width` 和高度 `height`。
+- 宽度和高度对布局有效。
+```html
+<span style="display: inline-block; width: 100px; height: 50px; background: lightblue;">
+这是一个行内块级元素
+</span>
+<a href="#" style="display: inline-block; width: 100px; height: 50px; background: lightgreen;">
+这是另一个行内块级元素
+</a>
+```
+:::
+::: details 代码示例
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS display 属性示例</title>
+    <style>
+      .block {
+        display: block;
+        background: lightblue;
+        margin: 10px 0;
+      }
+      .inline {
+        display: inline;
+        background: lightgreen;
+        margin: 10px;
+      }
+      .inline-block {
+        display: inline-block;
+        width: 100px;
+        height: 50px;
+        background: lightcoral;
+        margin: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="block">块级元素 1</div>
+    <div class="block">块级元素 2</div>
+    <span class="inline">行内元素 1</span>
+    <span class="inline">行内元素 2</span>
+    <span class="inline-block">行内块级元素 1</span>
+    <span class="inline-block">行内块级元素 2</span>
+  </body>
+</html>
+```
+:::
+
+###  CSS 伪元素和伪类的作用和区别 ? <Badge type="warning" text="伪类" />
+CSS 伪元素和伪类都是用于修饰文档的特定部分，但它们的作用和应用场景有所不同。
+
+伪元素用于创建你不平常的标记，即增加文档里实际不存在的元素，常用于将样式应用到某个元素的一部分。
+
+而伪类则表示元素的某种状态，因而可以选择和样式化元素的特定状态。
+
+1）伪元素：伪元素主要用于**选取和样式化某个元素的一部分**，比如首字母、第一行文本、或是在某个元素内容之前或之后插入内容。
+
+常见的伪元素有 `::before`、`::after`、`::first-line` 和 `::first-letter`。
+
+2）伪类：伪类则用于选择那些特殊状态下的元素，比如鼠标悬停、被点击等。常见的伪类有 `:hover`、`:focus`、`:active` 和 `:nth-child`。
+
+3）语法区别：伪类一般使用单个冒号 `:`，而伪元素在 CSS3 标准中使用双冒号 `::`。例如：`:hover` 是伪类，而 `::before` 是伪元素。
+
+::: details 伪元素扩展
+`::before` 和 `::after`: 
+
+利用这两个伪元素，可以在元素的内容之前和之后插入额外的内容或样式，常用作装饰效果。例如在按钮前添加图标或者在特定文本之后添加引号。
+```css
+.button::before {
+  content: '🔥';
+  margin-right: 8px;
+}
+```
+
+`::first-letter` 和 `::first-line`:
+
+这两个伪元素能够选择并样式化某段文本的首字母和首行，非常适合文章排版中的美化效果。
+```css
+p::first-letter {
+  font-size: 2em;
+  font-weight: bold;
+}
+```
+:::
+::: details 伪类扩展
+动态伪类: 
+
+如 `:hover`、`:focus` 等，用于实现交互效果，比如鼠标悬停高亮、输入框聚焦改变边框颜色。
+```css
+a:hover {
+  color: red;
+}
+input:focus {
+  border-color: blue;
+}
+```
+
+结构性伪类: 
+
+如 `:nth-child`、`:last-child` 等，用于选择特定位置的元素。
+```css
+li:nth-child(odd) {
+  background-color: #f2f2f2;
+}
+li:last-child {
+  border-bottom: none;
+}
+```
+:::
+::: details 综合应用
+灵活布局: 
+
+利用伪元素可以实现复杂的布局结构，特别是当我们需要一些不影响文档流的修饰元素时，例如玩具标签云、导航菜单分割线等。
+```css
+.nav::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+```
+
+动画和过渡效果:
+
+结合伪类，可以制作一些有趣的动画效果，如按钮点击后的微动效应、图片加载过程中的占位符效果等。
+```css
+.image:hover::after {
+  opacity: 0.5;
+}
+```
 :::

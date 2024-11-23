@@ -25,4 +25,5 @@ pnpm run build
 ### 🚩 项目亮点
 - 使用 vitepress 增强 markdown 语法，文档更加清晰明了
 - nav 与 sidebar 配置自动生成，降低冗余
-- 打包使用 Gzip Brotli 压缩算法对 dist 目录 进行压缩，降低带宽与渲染
+- 打包使用 gzip brotli 压缩算法对 dist 目录 进行压缩，降低带宽与渲染
+- 使用 github workflow 自动化打包部署，使开发者更专注于开发

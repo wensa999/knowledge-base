@@ -5,7 +5,7 @@ layout: home
 hero:
   name: "knowledge-base"
   text: "老文前端知识库"
-  tagline: 置身剑雨，亦成剑意；用心沉淀，终成剑道。
+  tagline: 置身剑雨，亦成剑意；心剑合一，终成剑道。
   image:
     src: /background.svg
     alt: wensa

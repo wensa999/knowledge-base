@@ -5,17 +5,20 @@ export default [
   // https://github.com/Xaviw/vite-plugin-vitepress-auto-nav/blob/master/README-CN.md
   AutoNav({
     itemsSetting: {
-      "快速开始": { hide: true},
-      "JS合集": { sort: 1 },
-      "JS基础": { sort: 11 },
-      "JS进阶": { sort: 12 },
-      "ES6合集": { sort: 13 },
-      "TS合集": { sort: 14 },
-      "HtmlCss合集": {sort: 2 },
-      "HTML合集": { sort: 21 },
-      "CSS合集": { sort: 22 },
-      "其它": { sort: 3 }
-    }
+      快速开始: { hide: true },
+      JS合集: { sort: 1 },
+      JS基础: { sort: 11 },
+      JS进阶: { sort: 12 },
+      ES6合集: { sort: 13 },
+      TS合集: { sort: 14 },
+      HtmlCss合集: { sort: 2 },
+      HTML合集: { sort: 21 },
+      CSS合集: { sort: 22 },
+      框架: { sort: 3 },
+      Vue合集: { sort: 31 },
+      React合集: { sort: 32 },
+      其它: { sort: 4 },
+    },
   }),
   // https://github.com/vbenjs/vite-plugin-compression/blob/main/README.zh_CN.md
   viteCompression({
@@ -32,4 +35,4 @@ export default [
     algorithm: "brotliCompress",
     ext: ".br",
   }),
-]
+];

@@ -52,5 +52,8 @@ export default defineConfig({
   },
   vite: {
     plugins: getVitePlugins,
+    build: {
+      chunkSizeWarningLimit: 1000 // 将警告阈值调整为1 MB
+    }
   },
 });

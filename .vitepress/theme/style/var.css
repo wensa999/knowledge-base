@@ -88,6 +88,7 @@
     #47caff 50%
   );
   --vp-home-hero-image-filter: blur(40px);
+  --vp-font-family-base: "myFont";
 }
 
 /* 也可自行单独修改brand按钮 */
@@ -136,6 +137,11 @@
   }
 }
 
+@font-face {
+  font-family: "myFont";
+  src: url(./font/kuaile.ttf);
+}
+
 .image-bg {
   position: fixed;
   top: 0;
@@ -148,4 +154,8 @@
 
 .VPHome {
   overflow: hidden;
+}
+
+strong {
+  text-shadow: 0.5px 0;
 }
